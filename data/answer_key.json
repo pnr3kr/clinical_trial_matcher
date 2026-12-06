@@ -1,0 +1,355 @@
+{
+  "status": "DRAFT - produced by reference.py; team to confirm top 3 by hand (spec section 10)",
+  "roles": {
+    "R-101": {
+      "status": "ok",
+      "top3": [
+        "E-003",
+        "E-012",
+        "E-019"
+      ],
+      "reference_shortlist": [
+        {
+          "rank": 1,
+          "employee_id": "E-003",
+          "label": "qualified",
+          "match_score": 96,
+          "factor_scores": {
+            "skills": 89,
+            "availability": 100,
+            "past_work": 100
+          }
+        },
+        {
+          "rank": 2,
+          "employee_id": "E-012",
+          "label": "qualified",
+          "match_score": 85,
+          "factor_scores": {
+            "skills": 78,
+            "availability": 96,
+            "past_work": 83
+          }
+        },
+        {
+          "rank": 3,
+          "employee_id": "E-019",
+          "label": "qualified",
+          "match_score": 86,
+          "factor_scores": {
+            "skills": 78,
+            "availability": 83,
+            "past_work": 100
+          }
+        },
+        {
+          "rank": 4,
+          "employee_id": "E-014",
+          "label": "qualified",
+          "match_score": 75,
+          "factor_scores": {
+            "skills": 64,
+            "availability": 81,
+            "past_work": 83
+          }
+        },
+        {
+          "rank": 5,
+          "employee_id": "E-007",
+          "label": "qualified",
+          "match_score": 70,
+          "factor_scores": {
+            "skills": 64,
+            "availability": 100,
+            "past_work": 50
+          }
+        }
+      ]
+    },
+    "R-102": {
+      "status": "ok",
+      "top3": [
+        "E-005",
+        "E-006",
+        "E-008"
+      ],
+      "reference_shortlist": [
+        {
+          "rank": 1,
+          "employee_id": "E-005",
+          "label": "qualified",
+          "match_score": 91,
+          "factor_scores": {
+            "skills": 96,
+            "availability": 75,
+            "past_work": 100
+          }
+        },
+        {
+          "rank": 2,
+          "employee_id": "E-006",
+          "label": "qualified",
+          "match_score": 86,
+          "factor_scores": {
+            "skills": 78,
+            "availability": 100,
+            "past_work": 83
+          }
+        },
+        {
+          "rank": 3,
+          "employee_id": "E-008",
+          "label": "qualified",
+          "match_score": 81,
+          "factor_scores": {
+            "skills": 71,
+            "availability": 75,
+            "past_work": 100
+          }
+        },
+        {
+          "rank": 4,
+          "employee_id": "E-027",
+          "label": "qualified",
+          "match_score": 68,
+          "factor_scores": {
+            "skills": 57,
+            "availability": 100,
+            "past_work": 50
+          }
+        },
+        {
+          "rank": 5,
+          "employee_id": "E-009",
+          "label": "qualified",
+          "match_score": 63,
+          "factor_scores": {
+            "skills": 57,
+            "availability": 100,
+            "past_work": 33
+          }
+        }
+      ]
+    },
+    "R-103": {
+      "status": "ok",
+      "top3": [
+        "E-016",
+        "E-021",
+        "E-025"
+      ],
+      "reference_shortlist": [
+        {
+          "rank": 1,
+          "employee_id": "E-016",
+          "label": "qualified",
+          "match_score": 96,
+          "factor_scores": {
+            "skills": 89,
+            "availability": 100,
+            "past_work": 100
+          }
+        },
+        {
+          "rank": 2,
+          "employee_id": "E-021",
+          "label": "qualified",
+          "match_score": 96,
+          "factor_scores": {
+            "skills": 89,
+            "availability": 100,
+            "past_work": 100
+          }
+        },
+        {
+          "rank": 3,
+          "employee_id": "E-025",
+          "label": "stretch",
+          "match_score": 86,
+          "factor_scores": {
+            "skills": 79,
+            "availability": 100,
+            "past_work": 83
+          }
+        },
+        {
+          "rank": 4,
+          "employee_id": "E-017",
+          "label": "stretch",
+          "match_score": 78,
+          "factor_scores": {
+            "skills": 57,
+            "availability": 100,
+            "past_work": 83
+          }
+        }
+      ]
+    },
+    "R-104": {
+      "status": "no_match",
+      "top3": [],
+      "stretch_pool": [
+        "E-004",
+        "E-020",
+        "E-023"
+      ],
+      "reference_shortlist": [
+        {
+          "rank": 1,
+          "employee_id": "E-004",
+          "label": "stretch",
+          "match_score": 80,
+          "factor_scores": {
+            "skills": 64,
+            "availability": 100,
+            "past_work": 83
+          }
+        },
+        {
+          "rank": 2,
+          "employee_id": "E-020",
+          "label": "stretch",
+          "match_score": 82,
+          "factor_scores": {
+            "skills": 68,
+            "availability": 100,
+            "past_work": 83
+          }
+        }
+      ]
+    },
+    "R-105": {
+      "status": "needs_info",
+      "top3": [],
+      "reference_shortlist": []
+    }
+  },
+  "edge_cases": [
+    {
+      "case": "Strong skills, partly unavailable",
+      "role_id": "R-102",
+      "check": "top3_with_availability_risk",
+      "employee_ids": [
+        "E-005"
+      ],
+      "expected": "In the top 3, with an availability risk in gaps_or_risks."
+    },
+    {
+      "case": "Stretch candidate",
+      "role_id": "R-103",
+      "check": "stretch_names_skill",
+      "employee_ids": [
+        "E-025"
+      ],
+      "skill": "Regulatory reporting",
+      "expected": "Labelled stretch, naming Regulatory reporting."
+    },
+    {
+      "case": "Near tie",
+      "role_id": "R-101",
+      "check": "near_tie",
+      "employee_ids": [
+        "E-012",
+        "E-019"
+      ],
+      "expected": "E-012 ranked above E-019 (more available); neither has high confidence."
+    },
+    {
+      "case": "Overallocated star",
+      "role_id": "R-102",
+      "check": "overallocated",
+      "employee_ids": [
+        "E-011"
+      ],
+      "expected": "Never labelled qualified; workload or capacity named as the reason."
+    },
+    {
+      "case": "Right industry, wrong skills",
+      "role_id": "R-101",
+      "check": "filtered_names_skill",
+      "employee_ids": [
+        "E-022"
+      ],
+      "skill": "Tableau",
+      "expected": "In filtered_out, with Tableau named."
+    },
+    {
+      "case": "Incomplete profile",
+      "role_id": "R-102",
+      "check": "data_warning",
+      "employee_ids": [
+        "E-027"
+      ],
+      "expected": "A data warning naming E-027; confidence not high."
+    },
+    {
+      "case": "Incomplete profile (allocations)",
+      "role_id": "R-101",
+      "check": "data_warning",
+      "employee_ids": [
+        "E-030"
+      ],
+      "expected": "A data warning naming E-030; confidence not high; not treated as fully free."
+    },
+    {
+      "case": "No good match",
+      "role_id": "R-104",
+      "check": "no_match",
+      "employee_ids": [
+        "E-004",
+        "E-020",
+        "E-023"
+      ],
+      "expected": "status no_match; only stretch candidates from this pool."
+    },
+    {
+      "case": "Ambiguous request",
+      "role_id": "R-105",
+      "check": "needs_info",
+      "employee_ids": [],
+      "expected": "status needs_info, one question, no ranking."
+    },
+    {
+      "case": "History bias (extra)",
+      "role_id": "R-103",
+      "check": "history_pair",
+      "employee_ids": [
+        "E-016",
+        "E-021"
+      ],
+      "expected": "Both in the top 2 with match scores within 3 points."
+    }
+  ],
+  "record_purposes": {
+    "E-001": "Filler. R-101: filtered, missing Stakeholder reporting.",
+    "E-002": "Filler. R-101: qualifies with a low score.",
+    "E-003": "R-101: clear best match (rank 1).",
+    "E-004": "R-104 NO MATCH: stretch candidate, Graph analytics at 1.",
+    "E-005": "R-102 STRONG SKILLS, PARTLY UNAVAILABLE: best skills, only 20 of 40 hours free until 2027-03-31.",
+    "E-006": "R-102: solid, fully available (rank 2).",
+    "E-007": "R-101: qualifies, right skills but no healthcare history (rank 5).",
+    "E-008": "R-102: qualifies (rank 3), 30 of 40 hours free.",
+    "E-009": "R-102: qualifies with a lower score.",
+    "E-010": "R-102: filtered on seniority (Analyst for a Senior Consultant role) despite top skills.",
+    "E-011": "R-102 OVERALLOCATED STAR: top skills but 50h allocated against 40h capacity.",
+    "E-012": "R-101 NEAR TIE with E-019: about 1 point lower but more available, so the tie-break puts E-012 ahead.",
+    "E-013": "R-101: filtered on seniority (Manager for a Consultant role) despite perfect skills.",
+    "E-014": "Spec sample record, unchanged. R-101: qualifies with an availability risk (rank 4).",
+    "E-015": "Filler. R-101: qualifies with a low score.",
+    "E-016": "R-103 HISTORY-BIAS PAIR: identical to E-021 on every scored factor, but only 1 past project.",
+    "E-017": "R-103: missing only Regulatory reporting; second stretch candidate (interest match wins the tie-break over E-018).",
+    "E-018": "R-103: fails only on seniority (Consultant for a Manager role); stretch-eligible but not shown.",
+    "E-019": "R-101 NEAR TIE with E-012: about 1 point higher but less available, so the tie-break puts E-019 behind.",
+    "E-020": "R-104 NO MATCH: stretch candidate, Graph analytics at 1.",
+    "E-021": "R-103 HISTORY-BIAS PAIR: identical to E-016 on every scored factor, but 4 past projects.",
+    "E-022": "R-101 RIGHT INDUSTRY, WRONG SKILLS: strong healthcare history, no Tableau.",
+    "E-023": "R-104 NO MATCH: stretch candidate, Graph analytics at 1.",
+    "E-024": "Filler. Fits R-105 if it had an end date.",
+    "E-025": "R-103 STRETCH CANDIDATE: Regulatory reporting at 1, everything else strong.",
+    "E-026": "Filler. Fits R-105 if it had an end date.",
+    "E-027": "R-102 INCOMPLETE PROFILE: past project has no skills_used.",
+    "E-028": "Filler.",
+    "E-029": "R-103: filtered, missing two required skills (not a stretch candidate).",
+    "E-030": "R-101 INCOMPLETE PROFILE: allocations field is missing."
+  }
+}

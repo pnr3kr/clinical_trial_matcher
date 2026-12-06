@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staffing Matcher</title>
+<style>
+:root {
+  --bg: #f6f6f4; --panel: #ffffff; --text: #1d1d1b; --muted: #66665f; --line: #deded8;
+  --accent: #2f5fd0; --accent-text: #ffffff; --good: #1f7a4d; --good-bg: #e5f4ec;
+  --warn: #8a5a00; --warn-bg: #fdf3dc; --bad: #a3322b; --bad-bg: #fbe9e7; --info-bg: #e9effc;
+  --bar: #e8e8e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161615; --panel: #20201e; --text: #ececea; --muted: #a3a39c; --line: #3a3a36;
+    --accent: #7b9cf0; --accent-text: #10131c; --good: #6fd0a0; --good-bg: #173326;
+    --warn: #f0c060; --warn-bg: #3a2e12; --bad: #f08a80; --bad-bg: #3d1d1a; --info-bg: #1d2640;
+    --bar: #33332f;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 20px 16px 60px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 16px; }
+h1 { font-size: 22px; margin: 0; }
+h2 { font-size: 17px; margin: 0 0 12px; }
+h3 { font-size: 15px; margin: 0; }
+.muted { color: var(--muted); font-size: 13px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 14px; }
+label { display: block; font-size: 13px; color: var(--muted); }
+input, select, textarea { width: 100%; margin-top: 3px; padding: 7px 9px; font: inherit; color: var(--text);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+textarea { min-height: 60px; resize: vertical; }
+.wide { grid-column: 1 / -1; }
+button { font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--text); cursor: pointer; }
+button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+button.danger { color: var(--bad); }
+button:disabled { opacity: .5; cursor: default; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.chip { display: inline-block; padding: 2px 9px; border-radius: 99px; background: var(--bar); font-size: 13px; margin: 2px 4px 2px 0; }
+.badge { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+.b-high { background: var(--good-bg); color: var(--good); }
+.b-medium { background: var(--warn-bg); color: var(--warn); }
+.b-low, .b-stretch { background: var(--bad-bg); color: var(--bad); }
+.b-accepted { background: var(--good); color: var(--panel); }
+.banner { border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; }
+.banner ul { margin: 6px 0 0; padding-left: 20px; }
+.banner.warn { background: var(--warn-bg); color: var(--warn); }
+.banner.bad { background: var(--bad-bg); color: var(--bad); }
+.banner.info { background: var(--info-bg); }
+.banner.good { background: var(--good-bg); color: var(--good); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+.card.accepted { border-color: var(--good); box-shadow: 0 0 0 1px var(--good); }
+.card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.rank { font-weight: 700; font-size: 18px; min-width: 30px; }
+.score { margin-left: auto; text-align: right; }
+.score b { font-size: 24px; }
+.factors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0; }
+.factor .bar { height: 6px; background: var(--bar); border-radius: 3px; overflow: hidden; margin-top: 3px; }
+.factor .bar span { display: block; height: 100%; background: var(--accent); }
+.card p { margin: 6px 0; }
+.card ul { margin: 4px 0; padding-left: 20px; }
+details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.sub { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+.slider { display: grid; grid-template-columns: 110px 1fr 44px; align-items: center; gap: 10px; margin: 6px 0; }
+.slider input { margin: 0; padding: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+#loading { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: none; align-items: center; justify-content: center; z-index: 5; }
+#loading div { background: var(--panel); padding: 18px 24px; border-radius: 10px; text-align: center; }
+.hidden { display: none !important; }
+.guide summary { color: var(--text); font-size: 15px; }
+.guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 20px; margin-top: 10px; font-size: 14px; }
+.guide-grid ul { margin: 4px 0 0; padding-left: 18px; }
+.levels { margin: 6px 0; }
+@media (max-width: 560px) {
+  .factors { grid-template-columns: 1fr; }
+  .slider { grid-template-columns: 90px 1fr 40px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Staffing Matcher</h1>
+    <span id="mode" class="muted"></span>
+  </header>
+
+  <section class="panel" id="intake">
+    <h2>1. Role request</h2>
+    <div class="grid">
+      <label class="wide">Start from a saved role
+        <select id="rolePick"></select>
+      </label>
+      <label>Role ID <input id="f_role_id"></label>
+      <label>Title <input id="f_title"></label>
+      <label>Project <input id="f_project_name"></label>
+      <label>Client industry <input id="f_client_industry"></label>
+      <label class="wide">Required skills (comma separated) <input id="f_required_skills"></label>
+      <label class="wide">Nice-to-have skills (comma separated) <input id="f_nice_to_have_skills"></label>
+      <label>Seniority
+        <select id="f_seniority"><option>Analyst</option><option>Consultant</option><option>Senior Consultant</option><option>Manager</option></select>
+      </label>
+      <label>Start date <input id="f_start_date" type="date"></label>
+      <label>End date <input id="f_end_date" type="date"></label>
+      <label>Hours per week <input id="f_hours_per_week" type="number" min="1" max="60"></label>
+      <label class="wide">Notes <textarea id="f_notes"></textarea></label>
+    </div>
+    <div class="row"><button class="primary" id="reviewBtn">Review requirements</button></div>
+  </section>
+
+  <section class="panel hidden" id="confirm">
+    <h2>2. Check what the agent will match on</h2>
+    <div id="confirmBody"></div>
+    <div class="row">
+      <button class="primary" id="runBtn">Run match</button>
+      <button id="editBtn">Edit role</button>
+    </div>
+  </section>
+
+  <section id="results" class="hidden">
+    <div id="banners"></div>
+
+    <section class="panel" id="controls">
+      <h2>Weights</h2>
+      <p class="muted" style="margin-top:-6px">Moving a slider re-ranks instantly from the agent's factor scores. No new model call.</p>
+      <div id="sliders"></div>
+      <div class="row">
+        <button id="resetWeights">Reset to 40 / 30 / 30</button>
+        <button id="agentWeights">Ask the agent to re-rank with these weights</button>
+      </div>
+    </section>
+
+    <h2 id="shortlistTitle">Shortlist</h2>
+    <details class="panel guide" id="guide" open>
+      <summary><b>How to read a card</b></summary>
+      <div class="guide-grid">
+        <div><b>Skill levels</b> come from each employee's record, on a 1 to 4 scale:
+          <div class="levels"><span class="chip">1 beginner</span><span class="chip">2 working</span><span class="chip">3 strong</span><span class="chip">4 expert</span></div>
+          A required skill must be at level 2 or higher.</div>
+        <div><b>Factor scores</b> run from 0 to 100.
+          <ul>
+            <li><b>Skills fit:</b> levels on the required skills, plus a little credit for nice-to-have skills</li>
+            <li><b>Availability:</b> share of the requested hours that are free, week by week, across the role</li>
+            <li><b>Past work:</b> the most relevant past project, judged on industry and the skills it used</li>
+          </ul></div>
+        <div><b>Match score</b> combines the three using the weights (default 40 / 30 / 30).
+          <b>Confidence</b> drops when data is missing or a score is within 3 points of a neighbour's.
+          <b>Stretch</b> means the person misses exactly one hard requirement, named under Gaps or risks.</div>
+      </div>
+    </details>
+    <div id="cards"></div>
+
+    <section class="panel">
+      <details id="filteredBox">
+        <summary id="filteredTitle">Filtered out</summary>
+        <table><thead><tr><th>Employee</th><th>Reason</th></tr></thead><tbody id="filtered"></tbody></table>
+      </details>
+    </section>
+
+    <section class="panel">
+      <h2>Send a correction to the agent</h2>
+      <p class="muted" style="margin-top:-6px">For example: relax a hard constraint, fix a skill or allocation value, or say an explanation is wrong. The agent re-ranks and states what changed.</p>
+      <textarea id="freeCorrection" placeholder="E.g. Accept candidates two levels from the role's seniority for this role."></textarea>
+      <div class="row"><button class="primary" id="sendCorrection">Send and re-rank</button></div>
+    </section>
+
+    <section class="panel">
+      <h2>Correction log</h2>
+      <ul id="corrLog" class="muted"></ul>
+      <p id="runInfo" class="muted"></p>
+    </section>
+  </section>
+</main>
+
+<div id="loading"><div><b>Matching…</b><div class="muted" id="loadingText"></div></div></div>
+
+<script>
+const FIELDS = ["role_id","title","project_name","client_industry","required_skills","nice_to_have_skills",
+                "seniority","start_date","end_date","hours_per_week","notes"];
+const LEVELS = ["Analyst","Consultant","Senior Consultant","Manager"];
+const FACTORS = [["skills","Skills fit"],["availability","Availability"],["past_work","Past work"]];
+let CFG, role = null, output = null, corrections = [], weights = null, accepted = null, logLines = [];
+
+const $ = id => document.getElementById(id);
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") el.className = v; else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) el.append(k instanceof Node ? k : String(k));
+  return el;
+}
+const LEVEL_WORDS = {1: "beginner", 2: "working", 3: "strong", 4: "expert"};
+const readableEvidence = e => e.replace(/^(skills?:\s*.+?)\s+([1-4])$/i, (_, a, n) => `${a} ${n} of 4 (${LEVEL_WORDS[n]})`);
+const person = id => `${id}${CFG.people[id] ? " · " + CFG.people[id] : ""}`;
+const splitList = s => s.split(",").map(x => x.trim()).filter(Boolean);
+async function api(path, body) {
+  const r = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+const logPM = event => api("/api/log", {role_id: role && role.role_id, ...event}).catch(() => {});
+
+// ---------- 1. role intake ----------
+function fillForm(r) {
+  for (const f of FIELDS) {
+    const v = r[f];
+    $("f_" + f).value = Array.isArray(v) ? v.join(", ") : (v ?? "");
+  }
+}
+function readForm() {
+  const r = {};
+  for (const f of FIELDS) r[f] = $("f_" + f).value.trim();
+  r.required_skills = splitList(r.required_skills);
+  r.nice_to_have_skills = splitList(r.nice_to_have_skills);
+  r.hours_per_week = r.hours_per_week ? Number(r.hours_per_week) : null;
+  r.start_date = r.start_date || null;
+  r.end_date = r.end_date || null;
+  return r;
+}
+function review() {
+  role = readForm();
+  const i = LEVELS.indexOf(role.seniority);
+  const ok = LEVELS.filter((_, j) => Math.abs(j - i) <= 1);
+  const missing = [];
+  if (!role.end_date) missing.push("end date");
+  if (!role.start_date) missing.push("start date");
+  if (!role.hours_per_week) missing.push("hours per week");
+  if (!role.required_skills.length) missing.push("required skills");
+  $("confirmBody").replaceChildren(
+    h("p", {}, h("b", {}, "Must have, at proficiency 2 or higher: "), role.required_skills.map(s => h("span", {class: "chip"}, s))),
+    h("p", {}, h("b", {}, "Nice to have: "), role.nice_to_have_skills.length ? role.nice_to_have_skills.map(s => h("span", {class: "chip"}, s)) : "none"),
+    h("p", {}, h("b", {}, "Seniority accepted: "), ok.join(", ")),
+    h("p", {}, h("b", {}, "Availability: "), `at least ${role.hours_per_week ? Math.ceil(role.hours_per_week / 2) : "?"} of ${role.hours_per_week ?? "?"} hours per week free in every week from ${role.start_date ?? "?"} to ${role.end_date ?? "?"}`),
+    h("p", {}, h("b", {}, "Industry for past work: "), role.client_industry || "not given"),
+    missing.length ? h("div", {class: "banner warn"}, `Missing: ${missing.join(", ")}. The agent will ask for this instead of ranking.`) : "",
+  );
+  $("confirm").classList.remove("hidden");
+  $("confirm").scrollIntoView({behavior: "smooth"});
+}
+
+// ---------- running the agent ----------
+async function runMatch(newCorrections) {
+  if (newCorrections) corrections.push(...newCorrections);
+  const send = corrections.filter(c => c.type !== "set_weights");
+  if (corrections.length && !sameWeights(weights, CFG.default_weights)) send.push({type: "set_weights", weights: {...weights}});
+  const started = Date.now();
+  $("loading").style.display = "flex";
+  const tick = setInterval(() => {
+    $("loadingText").textContent = `${Math.round((Date.now() - started) / 1000)}s · ${CFG.mode === "mock" ? "mock mode" : "usually 30 to 60 seconds"}`;
+  }, 250);
+  document.querySelectorAll("button").forEach(b => b.disabled = true);
+  try {
+    const res = await api("/api/match", {role, corrections: send, previous: send.length ? output : null});
+    output = res.output;
+    if (!send.length) { weights = {...CFG.default_weights}; accepted = null; }
+    logLines.unshift(`${new Date().toLocaleTimeString()}: ${send.length ? "Re-ranked after " + describe(newCorrections) : "Matched " + role.role_id}`
+      + ` (${res.run.input_tokens} in / ${res.run.output_tokens} out tokens, $${res.run.est_cost_usd.toFixed(4)}, ${res.run.seconds}s)`);
+    $("runInfo").textContent = `Last run ${res.run.run_id}: ${res.run.model}, ${res.run.n_employees} employees in the prompt, `
+      + `${res.run.input_tokens} input and ${res.run.output_tokens} output tokens, about $${res.run.est_cost_usd.toFixed(4)}.`
+      + (res.run.validation_errors.length ? ` Validation problems: ${res.run.validation_errors.join("; ")}` : "");
+    render();
+  } catch (e) {
+    $("banners").replaceChildren(h("div", {class: "banner bad"}, "The match failed: " + e.message));
+    $("results").classList.remove("hidden");
+  } finally {
+    clearInterval(tick);
+    $("loading").style.display = "none";
+    document.querySelectorAll("button").forEach(b => b.disabled = false);
+  }
+}
+function describe(cs) {
+  return (cs || []).map(c => c.type === "reject" ? `rejecting ${c.employee_id}` : c.type === "set_weights" ? "a weight change" : "a correction").join(", ") || "a correction";
+}
+
+// ---------- weights: local re-rank ----------
+const sameWeights = (a, b) => a && b && FACTORS.every(([k]) => a[k] === b[k]);
+function score(c) {
+  const t = FACTORS.reduce((s, [k]) => s + weights[k], 0) || 1;
+  return Math.round(FACTORS.reduce((s, [k]) => s + c.factor_scores[k] * weights[k], 0) / t);
+}
+function ordered() {
+  const cards = output.shortlist.map(c => ({...c, local_score: sameWeights(weights, CFG.default_weights) ? c.match_score : score(c)}));
+  if (sameWeights(weights, CFG.default_weights)) return cards;
+  const sortGroup = g => {
+    g.sort((a, b) => b.local_score - a.local_score);
+    for (let changed = true; changed;) {  // tie-break: within 3 points, higher availability first
+      changed = false;
+      for (let i = 0; i < g.length - 1; i++) {
+        if (g[i].local_score - g[i + 1].local_score <= 3 && g[i + 1].factor_scores.availability > g[i].factor_scores.availability) {
+          [g[i], g[i + 1]] = [g[i + 1], g[i]]; changed = true;
+        }
+      }
+    }
+    return g;
+  };
+  return [...sortGroup(cards.filter(c => c.label === "qualified")), ...sortGroup(cards.filter(c => c.label === "stretch"))];
+}
+function renderSliders() {
+  $("sliders").replaceChildren(...FACTORS.map(([k, name]) => {
+    const val = h("span", {}, weights[k]);
+    const input = h("input", {type: "range", min: 0, max: 100, step: 5, value: weights[k]});
+    input.addEventListener("input", () => { weights[k] = Number(input.value); val.textContent = weights[k]; renderCards(); });
+    input.addEventListener("change", () => logPM({action: "weights_changed", weights: {...weights}}));
+    return h("div", {class: "slider"}, h("label", {}, name), input, val);
+  }));
+}
+
+// ---------- results ----------
+function render() {
+  $("results").classList.remove("hidden");
+  const b = [];
+  if (output.status === "needs_info") {
+    b.push(h("div", {class: "banner warn"}, h("b", {}, "The agent needs more information before ranking: "), output.question,
+      h("div", {class: "row"}, h("button", {onclick: () => $("intake").scrollIntoView({behavior: "smooth"})}, "Edit the role request"))));
+  }
+  if (output.status === "no_match") {
+    b.push(h("div", {class: "banner bad"}, h("b", {}, "No one meets every hard constraint. "),
+      output.top_eliminating_constraint ? `The constraint that eliminated the most people: ${output.top_eliminating_constraint}. ` : "",
+      output.shortlist.length ? "The closest stretch candidates are shown below." : "There are no stretch candidates either."));
+  }
+  if (output.data_warnings.length) {
+    b.push(h("div", {class: "banner warn"}, h("b", {}, "Data warnings"), h("ul", {}, output.data_warnings.map(w => h("li", {}, w)))));
+  }
+  if (output.changes_from_previous.length) {
+    b.push(h("div", {class: "banner info"}, h("b", {}, "What changed"), h("ul", {}, output.changes_from_previous.map(w => h("li", {}, w)))));
+  }
+  $("banners").replaceChildren(...b);
+  const hasCards = output.shortlist.length > 0;
+  $("controls").classList.toggle("hidden", !hasCards);
+  $("shortlistTitle").classList.toggle("hidden", !hasCards);
+  renderSliders();
+  renderCards();
+  $("filteredTitle").textContent = `Filtered out (${output.filtered_out.length}): who was excluded and why`;
+  $("filtered").replaceChildren(...output.filtered_out.map(f => h("tr", {}, h("td", {}, person(f.employee_id)), h("td", {}, f.reason))));
+  $("corrLog").replaceChildren(...(logLines.length ? logLines : ["No corrections yet."]).map(l => h("li", {}, l)));
+  $("results").scrollIntoView({behavior: "smooth"});
+}
+
+function renderCards() {
+  const cards = ordered();
+  const changed = !sameWeights(weights, CFG.default_weights) &&
+    cards.some((c, i) => c.employee_id !== output.shortlist[i].employee_id);
+  $("shortlistTitle").textContent = changed ? "Shortlist (re-ordered by your weights)" : "Shortlist";
+  $("cards").replaceChildren(...cards.map((c, i) => card(c, i + 1)));
+}
+
+function card(c, rank) {
+  const isAcc = accepted === c.employee_id;
+  const extra = h("div", {class: "sub hidden"});
+  const el = h("article", {class: "card" + (isAcc ? " accepted" : "")},
+    h("div", {class: "card-head"},
+      h("span", {class: "rank"}, `#${rank}`),
+      h("h3", {}, person(c.employee_id)),
+      c.label === "stretch" ? h("span", {class: "badge b-stretch"}, "Stretch") : null,
+      h("span", {class: `badge b-${c.confidence}`}, `${c.confidence} confidence`),
+      isAcc ? h("span", {class: "badge b-accepted"}, "Accepted by PM") : null,
+      h("div", {class: "score"}, h("b", {}, c.local_score), h("div", {class: "muted"}, c.local_score !== c.match_score ? `match score (agent: ${c.match_score})` : "match score"))),
+    h("div", {class: "factors"}, FACTORS.map(([k, name]) =>
+      h("div", {class: "factor"}, h("div", {class: "muted"}, `${name}: ${c.factor_scores[k]}`),
+        h("div", {class: "bar"}, h("span", {style: `width:${c.factor_scores[k]}%`}))))),
+    h("p", {}, c.explanation),
+    c.gaps_or_risks.length ? h("div", {}, h("b", {}, "Gaps or risks"), h("ul", {}, c.gaps_or_risks.map(g => h("li", {}, g)))) : null,
+    h("details", {}, h("summary", {}, "Evidence from the data"), h("ul", {}, c.evidence.map(e => h("li", {}, readableEvidence(e))))),
+    h("div", {class: "row"},
+      h("button", {class: isAcc ? "" : "primary", onclick: () => accept(c)}, isAcc ? "Undo accept" : "Accept"),
+      h("button", {class: "danger", onclick: () => showReject(c, extra)}, "Reject"),
+      h("button", {onclick: () => showInfo(c, extra)}, "Ask for more info")),
+    extra);
+  return el;
+}
+
+function accept(c) {
+  accepted = accepted === c.employee_id ? null : c.employee_id;
+  logPM({action: accepted ? "accepted" : "accept_undone", employee_id: c.employee_id});
+  renderCards();
+  if (accepted) $("banners").prepend(h("div", {class: "banner good"},
+    `${person(c.employee_id)} marked as your choice. Nobody has been notified; contacting the employee is up to you.`));
+}
+
+function showReject(c, box) {
+  const reason = h("input", {placeholder: "Reason, e.g. client asked for someone new to the account"});
+  box.replaceChildren(h("label", {}, "Why are you rejecting this candidate? The agent re-ranks without them.", reason),
+    h("div", {class: "row"},
+      h("button", {class: "danger", onclick: () => {
+        if (!reason.value.trim()) { reason.focus(); return; }
+        runMatch([{type: "reject", employee_id: c.employee_id, reason: reason.value.trim()}]);
+      }}, "Reject and re-rank"),
+      h("button", {onclick: () => box.classList.add("hidden")}, "Cancel")));
+  box.classList.remove("hidden");
+  reason.focus();
+}
+
+function showInfo(c, box) {
+  const note = h("textarea", {placeholder: "What do you need to know? E.g. Is the Retail Pricing Review really ending on 26 Feb?"});
+  box.replaceChildren(
+    h("p", {class: "muted"}, "The agent never contacts employees. Save this as a follow-up for you or the resource manager, or, if you already know the answer, send it to the agent as a correction."),
+    note,
+    h("div", {class: "row"},
+      h("button", {onclick: () => {
+        if (!note.value.trim()) return note.focus();
+        logPM({action: "info_requested", employee_id: c.employee_id, note: note.value.trim()});
+        logLines.unshift(`${new Date().toLocaleTimeString()}: Follow-up noted for ${c.employee_id}: ${note.value.trim()}`);
+        $("corrLog").replaceChildren(...logLines.map(l => h("li", {}, l)));
+        box.replaceChildren(h("p", {class: "muted"}, "Saved as a follow-up note. Nobody was contacted."));
+      }}, "Save as follow-up note"),
+      h("button", {class: "primary", onclick: () => {
+        if (!note.value.trim()) return note.focus();
+        runMatch([{type: "pm_correction", employee_id: c.employee_id, text: note.value.trim()}]);
+      }}, "Send as correction and re-rank"),
+      h("button", {onclick: () => box.classList.add("hidden")}, "Cancel")));
+  box.classList.remove("hidden");
+  note.focus();
+}
+
+// ---------- start ----------
+(async () => {
+  CFG = await api("/api/config");
+  $("mode").textContent = CFG.mode === "mock"
+    ? "Mock mode: rule-based stand-in, no model calls"
+    : `Live: ${CFG.model} (${CFG.effort} effort) · ${CFG.n_employees} employees`;
+  $("rolePick").replaceChildren(h("option", {value: ""}, "New role (blank form)"),
+    ...CFG.roles.map(r => h("option", {value: r.role_id}, `${r.role_id}: ${r.title}, ${r.project_name}`)));
+  $("rolePick").addEventListener("change", e => {
+    fillForm(CFG.roles.find(r => r.role_id === e.target.value) || {seniority: "Consultant"});
+    $("confirm").classList.add("hidden");
+  });
+  try { if (localStorage.getItem("guideClosed") === "1") $("guide").open = false; } catch (e) {}
+  $("guide").addEventListener("toggle", () => { try { localStorage.setItem("guideClosed", $("guide").open ? "0" : "1"); } catch (e) {} });
+  $("rolePick").value = CFG.roles[0].role_id;
+  fillForm(CFG.roles[0]);
+  $("reviewBtn").onclick = review;
+  $("editBtn").onclick = () => $("intake").scrollIntoView({behavior: "smooth"});
+  $("runBtn").onclick = () => { corrections = []; logLines = []; runMatch(); };
+  $("resetWeights").onclick = () => { weights = {...CFG.default_weights}; renderSliders(); renderCards(); };
+  $("agentWeights").onclick = () => runMatch([{type: "set_weights", weights: {...weights}}]);
+  $("sendCorrection").onclick = () => {
+    const t = $("freeCorrection").value.trim();
+    if (!t) return $("freeCorrection").focus();
+    $("freeCorrection").value = "";
+    runMatch([{type: "pm_correction", text: t}]);
+  };
+})();
+</script>
+</body>
+</html>
