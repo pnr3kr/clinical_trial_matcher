@@ -3,124 +3,244 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trial Site Matcher</title>
+<title>Site Selection · Clinical Trial Site Matcher</title>
 <style>
 :root {
-  --bg: #f6f6f4; --panel: #ffffff; --text: #1d1d1b; --muted: #66665f; --line: #deded8;
-  --accent: #2f5fd0; --accent-text: #ffffff; --good: #1f7a4d; --good-bg: #e5f4ec;
-  --warn: #8a5a00; --warn-bg: #fdf3dc; --bad: #a3322b; --bad-bg: #fbe9e7; --info-bg: #e9effc;
-  --bar: #e8e8e3;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #161615; --panel: #20201e; --text: #ececea; --muted: #a3a39c; --line: #3a3a36;
-    --accent: #7b9cf0; --accent-text: #10131c; --good: #6fd0a0; --good-bg: #173326;
-    --warn: #f0c060; --warn-bg: #3a2e12; --bad: #f08a80; --bad-bg: #3d1d1a; --info-bg: #1d2640;
-    --bar: #33332f;
-  }
+  color-scheme: light;
+  --bg: #f3f5f8; --panel: #ffffff; --subtle: #f7f9fb; --text: #18232f; --muted: #5a6877;
+  --line: #dfe4ea; --line-strong: #c3ccd6;
+  --brand: #0c2d48; --brand-2: #123d5f;
+  --accent: #0a6b8a; --accent-hover: #08566f; --accent-soft: #e5f1f5; --accent-text: #ffffff;
+  --good: #1b7a4e; --good-bg: #e8f5ee; --good-line: #b9dfc9;
+  --warn: #8a5a00; --warn-bg: #fff7e3; --warn-line: #f0d9a0;
+  --bad: #b3261e; --bad-bg: #fdeeec; --bad-line: #f1c2bd;
+  --info-bg: #eef5fa; --info-line: #c8dcea;
+  --bar: #e7ecf1; --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .04);
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text);
-  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 1000px; margin: 0 auto; padding: 20px 16px 60px; }
-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 16px; }
-h1 { font-size: 22px; margin: 0; }
-h2 { font-size: 17px; margin: 0 0 12px; }
-h3 { font-size: 15px; margin: 0; }
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; }
 a { color: var(--accent); }
-.muted { color: var(--muted); font-size: 13px; }
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 14px; }
-label { display: block; font-size: 13px; color: var(--muted); }
-input, select, textarea { width: 100%; margin-top: 3px; padding: 7px 9px; font: inherit; color: var(--text);
-  background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
-textarea { min-height: 60px; resize: vertical; }
+b, strong { font-weight: 600; }
+
+/* App bar */
+.appbar { background: var(--brand); color: #fff; border-bottom: 3px solid var(--accent); }
+.appbar-inner { max-width: 1240px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-name { font-size: 15px; font-weight: 600; letter-spacing: .2px; }
+.brand-sub { font-size: 12px; color: #a9c1d6; }
+.appbar nav { display: flex; gap: 4px; margin-left: 28px; }
+.appbar nav span { font-size: 13px; color: #c9d8e6; padding: 6px 10px; border-radius: 4px; }
+.appbar nav span.on { background: var(--brand-2); color: #fff; }
+.env-pill { margin-left: auto; font-size: 12px; padding: 4px 10px; border-radius: 99px;
+  border: 1px solid #3d6283; color: #d6e4f0; background: var(--brand-2); white-space: nowrap; }
+.env-pill::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: #f2b84b; margin-right: 7px; vertical-align: 1px; }
+.env-pill.live::before { background: #4cc38a; }
+
+main { max-width: 1240px; margin: 0 auto; padding: 22px 24px 40px; }
+.pagehead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; margin-bottom: 18px; }
+.crumbs { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+h1 { font-size: 22px; font-weight: 600; margin: 0; letter-spacing: -.2px; }
+.pagehead p { margin: 0; max-width: 560px; color: var(--muted); font-size: 13px; }
+h2 { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
+h3 { font-size: 15px; font-weight: 600; margin: 0; }
+.muted { color: var(--muted); font-size: 12.5px; }
+
+/* Panels */
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 20px 24px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.panel > h2 { margin: -20px -24px 18px; padding: 13px 24px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 10px; }
+.step { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; }
+.panel-note { margin: -8px 0 14px; color: var(--muted); font-size: 13px; }
+
+/* Forms */
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 18px; }
 .wide { grid-column: 1 / -1; }
-button { font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--line);
-  background: var(--panel); color: var(--text); cursor: pointer; }
+.half { grid-column: span 2; }
+.group-title { grid-column: 1 / -1; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .6px;
+  color: var(--accent); padding-top: 8px; border-top: 1px solid var(--line); margin-top: 4px; }
+.group-title:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+label { display: block; font-size: 12.5px; font-weight: 600; color: #34434f; }
+input, select, textarea { width: 100%; margin-top: 5px; padding: 8px 10px; font: inherit; font-weight: 400; color: var(--text);
+  background: #fff; border: 1px solid var(--line-strong); border-radius: 4px; transition: border-color .15s, box-shadow .15s; }
+input:hover, select:hover, textarea:hover { border-color: #9fadbb; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(10, 107, 138, .15); }
+textarea { min-height: 72px; resize: vertical; }
+.picker { background: var(--subtle); border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; }
+
+/* Buttons */
+button { font: inherit; font-weight: 600; font-size: 13.5px; padding: 8px 16px; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: #fff; color: var(--text); cursor: pointer; transition: background .15s, border-color .15s; }
+button:hover { background: var(--subtle); border-color: #9fadbb; }
 button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+button.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 button.danger { color: var(--bad); }
+button.danger:hover { background: var(--bad-bg); border-color: var(--bad-line); }
+button:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(10, 107, 138, .25); }
 button:disabled { opacity: .5; cursor: default; }
-.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
-.chip { display: inline-block; padding: 2px 9px; border-radius: 99px; background: var(--bar); font-size: 13px; margin: 2px 4px 2px 0; }
-.badge { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 12px; font-weight: 600; }
-.b-high { background: var(--good-bg); color: var(--good); }
-.b-medium { background: var(--warn-bg); color: var(--warn); }
-.b-low, .b-stretch { background: var(--bad-bg); color: var(--bad); }
-.b-selected { background: var(--good); color: var(--panel); }
-.banner { border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; }
+
+/* Chips, badges, banners */
+.chip { display: inline-block; padding: 2px 10px; border-radius: 4px; background: var(--accent-soft); color: var(--accent-hover);
+  font-size: 12.5px; font-weight: 500; margin: 2px 4px 2px 0; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11.5px; font-weight: 600; text-transform: capitalize;
+  border: 1px solid transparent; }
+.b-high { background: var(--good-bg); color: var(--good); border-color: var(--good-line); }
+.b-medium { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-line); }
+.b-low, .b-stretch { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-line); }
+.b-selected { background: var(--good); color: #fff; }
+.banner { border: 1px solid var(--info-line); border-left-width: 4px; border-radius: 4px; padding: 11px 16px; margin-bottom: 12px; background: var(--info-bg); }
 .banner ul { margin: 6px 0 0; padding-left: 20px; }
-.banner.warn { background: var(--warn-bg); color: var(--warn); }
-.banner.bad { background: var(--bad-bg); color: var(--bad); }
-.banner.info { background: var(--info-bg); }
-.banner.good { background: var(--good-bg); color: var(--good); }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
-.card.selected { border-color: var(--good); box-shadow: 0 0 0 1px var(--good); }
-.card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.rank { font-weight: 700; font-size: 18px; min-width: 34px; }
-.score { margin-left: auto; text-align: right; }
-.score b { font-size: 24px; }
-.factors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 10px 0; }
-.factor .bar { height: 6px; background: var(--bar); border-radius: 3px; overflow: hidden; margin-top: 3px; }
-.factor .bar span { display: block; height: 100%; background: var(--accent); }
-.card p { margin: 6px 0; }
+.banner .row { margin-top: 10px; }
+.banner.warn { background: var(--warn-bg); border-color: var(--warn-line); border-left-color: #d79a1c; color: #5f3f00; }
+.banner.bad { background: var(--bad-bg); border-color: var(--bad-line); border-left-color: var(--bad); color: #7d1b15; }
+.banner.info { border-left-color: var(--accent); }
+.banner.good { background: var(--good-bg); border-color: var(--good-line); border-left-color: var(--good); color: #135a39; }
+
+/* Results layout */
+.results-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
+.results-side { position: sticky; top: 16px; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 4px 0 10px; }
+.section-head h2 { margin: 0; font-size: 17px; }
+
+/* Site cards */
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px 20px; margin-bottom: 12px;
+  box-shadow: var(--shadow); transition: border-color .15s; }
+.card:hover { border-color: var(--line-strong); }
+.card.selected { border-color: var(--good-line); box-shadow: inset 4px 0 0 var(--good), var(--shadow); }
+.card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.rank { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--brand);
+  color: #fff; font-weight: 600; font-size: 13px; flex: none; }
+.score { margin-left: auto; display: flex; align-items: center; gap: 10px; text-align: right; }
+.ring { --v: 0; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: conic-gradient(var(--accent) calc(var(--v) * 1%), var(--bar) 0); }
+.ring b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; font-size: 16px; color: var(--brand); }
+.factors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 18px; margin: 14px 0; }
+.factor .muted { font-size: 12px; }
+.factor .bar { height: 6px; background: var(--bar); border-radius: 3px; overflow: hidden; margin-top: 5px; }
+.factor .bar span { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.card p { margin: 8px 0; }
 .card ul { margin: 4px 0; padding-left: 20px; }
-details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
-.sub { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
-.slider { display: grid; grid-template-columns: 130px 1fr 44px; align-items: center; gap: 10px; margin: 6px 0; }
-.slider input { margin: 0; padding: 0; }
-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-#loading { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: none; align-items: center; justify-content: center; z-index: 5; }
-#loading div { background: var(--panel); padding: 18px 24px; border-radius: 10px; text-align: center; }
-.hidden { display: none !important; }
-.guide summary { color: var(--text); font-size: 15px; }
-.guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 20px; margin-top: 10px; font-size: 14px; }
+.card > div > b { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+details summary { cursor: pointer; color: var(--accent); font-size: 13px; font-weight: 600; }
+details summary:hover { color: var(--accent-hover); }
+.card details { margin-top: 8px; background: var(--subtle); border-radius: 4px; padding: 8px 12px; }
+.card details ul { font-size: 13px; color: #34434f; }
+.sub { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
+
+/* Weights */
+.slider { display: grid; grid-template-columns: 1fr 36px; align-items: center; gap: 2px 10px; margin: 10px 0; }
+.slider label { grid-column: 1 / -1; font-size: 12.5px; }
+.slider input { margin: 0; padding: 0; accent-color: var(--accent); border: 0; box-shadow: none; }
+.slider > :last-child { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.results-side .row { flex-direction: column; align-items: stretch; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 12px; }
+th { background: var(--subtle); font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+td, th { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:hover { background: var(--subtle); }
+
+/* Guide, stats, log */
+.guide { background: var(--info-bg); border-color: var(--info-line); box-shadow: none; padding: 12px 20px; }
+.guide summary { color: var(--brand); font-size: 13.5px; }
+.guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 24px; margin-top: 10px; font-size: 13px; }
 .guide-grid ul { margin: 4px 0 0; padding-left: 18px; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 10px 0; }
-.stat { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
-.stat b { display: block; font-size: 20px; }
-@media (max-width: 640px) {
-  .factors { grid-template-columns: 1fr 1fr; }
-  .slider { grid-template-columns: 100px 1fr 40px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 4px 0 16px; }
+.stat { background: var(--subtle); border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; }
+.stat > .muted:first-child { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+.stat b { display: block; font-size: 22px; color: var(--brand); margin: 2px 0; font-variant-numeric: tabular-nums; }
+#corrLog { margin: 0; padding-left: 18px; }
+#corrLog li { padding: 3px 0; }
+
+#loading { position: fixed; inset: 0; background: rgba(12, 45, 72, .35); display: none; align-items: center; justify-content: center; z-index: 5; }
+#loading > div { background: #fff; padding: 22px 30px; border-radius: 6px; text-align: center; box-shadow: 0 10px 30px rgba(16, 24, 40, .2); min-width: 240px; }
+.spinner { width: 28px; height: 28px; margin: 0 auto 10px; border-radius: 50%; border: 3px solid var(--bar); border-top-color: var(--accent);
+  animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+footer { max-width: 1240px; margin: 0 auto; padding: 0 24px 30px; color: var(--muted); font-size: 12px; }
+.hidden { display: none !important; }
+
+@media (max-width: 980px) {
+  .results-layout { grid-template-columns: 1fr; }
+  .results-side { position: static; }
+  .appbar nav { display: none; }
 }
+@media (max-width: 720px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .factors { grid-template-columns: 1fr 1fr; }
+  main, .appbar-inner { padding-left: 14px; padding-right: 14px; }
+  .brand-sub { display: none; }
+}
+@media (max-width: 460px) { .grid { grid-template-columns: 1fr; } .half { grid-column: 1 / -1; } }
 </style>
 </head>
 <body>
+<header class="appbar">
+  <div class="appbar-inner">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+        <rect width="30" height="30" rx="6" fill="#0a6b8a"/>
+        <path d="M15 7v16M7 15h16" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="22.5" cy="22.5" r="3.5" fill="#4cc3d9" stroke="#0c2d48" stroke-width="1.5"/>
+      </svg>
+      <div>
+        <div class="brand-name">Clinical Trial Site Matcher</div>
+        <div class="brand-sub">Study start-up · Site identification</div>
+      </div>
+    </div>
+    <nav aria-label="Workflow">
+      <span>Protocol</span><span class="on">Site selection</span><span>Feasibility</span><span>Activation</span>
+    </nav>
+    <span id="mode" class="env-pill"></span>
+  </div>
+</header>
+
 <main>
-  <header>
-    <h1>Clinical Trial Site Matcher</h1>
-    <span id="mode" class="muted"></span>
-  </header>
+  <div class="pagehead">
+    <div>
+      <div class="crumbs">Study start-up › Site selection</div>
+      <h1>Site selection</h1>
+    </div>
+    <p>Enter the trial's requirements and the agent ranks candidate sites for feasibility outreach, with the evidence behind each ranking. You make the final decision; no site is contacted.</p>
+  </div>
 
   <section class="panel" id="intake">
-    <h2>1. Trial</h2>
+    <h2><span class="step">1</span> Trial requirements</h2>
     <div class="grid">
-      <label class="wide">Start from a saved trial
+      <div class="wide picker"><label>Start from a saved trial
         <select id="trialPick"></select>
-      </label>
+      </label></div>
+      <div class="group-title">Study details</div>
       <label>Trial ID <input id="f_trial_id"></label>
       <label>Sponsor <input id="f_sponsor"></label>
       <label>Phase <select id="f_phase"><option>I</option><option>II</option><option>III</option></select></label>
       <label>Therapeutic area <select id="f_therapeutic_area"><option>Cardiology</option><option>Oncology</option><option>Neurology</option></select></label>
       <label class="wide">Title <input id="f_title"></label>
       <label class="wide">Indication (disease or condition) <input id="f_indication"></label>
+      <div class="group-title">Enrollment plan</div>
       <label>Target enrollment (patients) <input id="f_target_enrollment" type="number" min="1"></label>
       <label>Sites needed <input id="f_sites_needed" type="number" min="1"></label>
       <label>Enrollment start <input id="f_enrollment_start" type="date"></label>
       <label>Enrollment end <input id="f_enrollment_end" type="date"></label>
-      <label class="wide">Required capabilities (comma separated) <input id="f_required_capabilities" list="capList"></label>
-      <label class="wide">Allowed regions (comma separated) <input id="f_regions"></label>
-      <label class="wide">Key inclusion criteria (one per line) <textarea id="f_key_inclusion"></textarea></label>
-      <label class="wide">Key exclusion criteria (one per line) <textarea id="f_key_exclusion"></textarea></label>
-      <label class="wide">Enrollment goal (plain words, optional) <input id="f_enrollment_goals"></label>
-      <label>Goal measured by
+      <div class="group-title">Site requirements</div>
+      <label class="half">Required capabilities (comma separated) <input id="f_required_capabilities" list="capList"></label>
+      <label class="half">Allowed regions (comma separated) <input id="f_regions"></label>
+      <div class="group-title">Eligibility</div>
+      <label class="half">Key inclusion criteria (one per line) <textarea id="f_key_inclusion"></textarea></label>
+      <label class="half">Key exclusion criteria (one per line) <textarea id="f_key_exclusion"></textarea></label>
+      <div class="group-title">Enrollment diversity goal</div>
+      <label class="half">Goal in plain words (optional) <input id="f_enrollment_goals"></label>
+      <label>Measured by
         <select id="f_enrollment_goal_field">
           <option value="">No goal</option>
           <option value="share_aged_70_plus">Share of patients aged 70+</option>
           <option value="share_underrepresented">Share from underrepresented groups</option>
         </select></label>
-      <label>Goal minimum (%) <input id="f_enrollment_goal_min" type="number" min="0" max="100"></label>
+      <label>Minimum (%) <input id="f_enrollment_goal_min" type="number" min="0" max="100"></label>
       <label class="wide">Notes <textarea id="f_notes"></textarea></label>
     </div>
     <datalist id="capList"></datalist>
@@ -128,7 +248,7 @@ td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line
   </section>
 
   <section class="panel hidden" id="confirm">
-    <h2>2. Check what the agent will match on</h2>
+    <h2><span class="step">2</span> Confirm matching criteria</h2>
     <div id="confirmBody"></div>
     <div class="row">
       <button class="primary" id="runBtn">Run match</button>
@@ -139,35 +259,42 @@ td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line
   <section id="results" class="hidden">
     <div id="banners"></div>
 
-    <section class="panel" id="controls">
-      <h2>Weights</h2>
-      <p class="muted" style="margin-top:-6px">Moving a slider re-ranks instantly from the agent's factor scores. No new model call.</p>
-      <div id="sliders"></div>
-      <div class="row">
-        <button id="resetWeights">Reset to 35 / 30 / 20 / 15</button>
-        <button id="agentWeights">Ask the agent to re-rank with these weights</button>
+    <div class="results-layout">
+      <div class="results-main">
+        <div class="section-head"><h2 id="shortlistTitle">Shortlist</h2></div>
+        <details class="panel guide" id="guide">
+          <summary>How to read a site card</summary>
+          <div class="guide-grid">
+            <div><b>Per-site target</b> = target enrollment ÷ sites needed. A site must see at least <b>5 times</b> that many patients with the disease each year, because only some patients qualify and agree to join.</div>
+            <div><b>Factor scores</b> run from 0 to 100.
+              <ul>
+                <li><b>Patient access:</b> patients a year against the per-site target, reduced for competing trials</li>
+                <li><b>Track record:</b> past enrollment against target, screen failures and dropouts. A site with no history scores 50 (unknown, not bad).</li>
+                <li><b>Start-up speed:</b> weeks to activate and to sign a contract, plus central IRB use</li>
+                <li><b>Investigator fit:</b> the lead doctor's trial experience, minus a penalty for a heavy current load</li>
+              </ul></div>
+            <div><b>Match score</b> (the ring) combines the four using the weights (default 35 / 30 / 20 / 15).
+              Sites within 3 points of each other are ordered by the enrollment goal, then start-up speed, so a slightly lower score can rank higher.
+              <b>Confidence</b> drops when data is missing or a score is within 3 points of a neighbour's.
+              <b>Stretch</b> means the site misses exactly one hard requirement, named under Gaps or risks.</div>
+          </div>
+        </details>
+        <div id="selectedBanner"></div>
+        <div id="cards"></div>
       </div>
-    </section>
 
-    <h2 id="shortlistTitle">Shortlist</h2>
-    <details class="panel guide" id="guide" open>
-      <summary><b>How to read a card</b></summary>
-      <div class="guide-grid">
-        <div><b>Per-site target</b> = target enrollment ÷ sites needed. A site must see at least <b>5 times</b> that many patients with the disease each year, because only some patients qualify and agree to join.</div>
-        <div><b>Factor scores</b> run from 0 to 100.
-          <ul>
-            <li><b>Patient access:</b> patients a year against the per-site target, reduced for competing trials</li>
-            <li><b>Track record:</b> past enrollment against target, screen failures and dropouts. A site with no history scores 50 (unknown, not bad).</li>
-            <li><b>Start-up speed:</b> weeks to activate and to sign a contract, plus central IRB use</li>
-            <li><b>Investigator fit:</b> the lead doctor's trial experience, minus a penalty for a heavy current load</li>
-          </ul></div>
-        <div><b>Match score</b> combines the four using the weights (default 35 / 30 / 20 / 15).
-          <b>Confidence</b> drops when data is missing or a score is within 3 points of a neighbour's.
-          <b>Stretch</b> means the site misses exactly one hard requirement, named under Gaps or risks.</div>
-      </div>
-    </details>
-    <div id="selectedBanner"></div>
-    <div id="cards"></div>
+      <aside class="results-side">
+        <section class="panel" id="controls">
+          <h2>Factor weights</h2>
+          <p class="panel-note">Sliders re-rank instantly from the agent's factor scores, with no new model call.</p>
+          <div id="sliders"></div>
+          <div class="row">
+            <button id="resetWeights">Reset to 35 / 30 / 20 / 15</button>
+            <button id="agentWeights">Ask the agent to re-rank</button>
+          </div>
+        </section>
+      </aside>
+    </div>
 
     <section class="panel">
       <details id="filteredBox">
@@ -178,7 +305,7 @@ td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line
 
     <section class="panel">
       <h2>Send a correction to the agent</h2>
-      <p class="muted" style="margin-top:-6px">For example: relax a hard constraint, fix a site's numbers, or say an explanation is wrong. The agent re-ranks and states what changed.</p>
+      <p class="panel-note">For example: relax a hard constraint, fix a site's numbers, or say an explanation is wrong. The agent re-ranks and states what changed.</p>
       <textarea id="freeCorrection" placeholder="E.g. S-020 has just been approved to run US-regulated trials; treat Western Europe as allowed for this trial."></textarea>
       <div class="row"><button class="primary" id="sendCorrection">Send and re-rank</button></div>
     </section>
@@ -187,11 +314,11 @@ td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line
       <h2>Business case</h2>
       <div class="stats" id="runStats"></div>
       <div class="grid">
-        <label>Minutes to shortlist this trial by hand (time a teammate) <input id="bc_manual" type="number" min="0" placeholder="e.g. 90"></label>
+        <label class="half">Minutes to shortlist this trial by hand (time a teammate) <input id="bc_manual" type="number" min="0" placeholder="e.g. 90"></label>
         <label>Trials per year at one sponsor <input id="bc_trials" type="number" min="1" value="20"></label>
-        <label>Model runs per trial (including re-ranks) <input id="bc_runs" type="number" min="1" value="5"></label>
+        <label>Model runs per trial (incl. re-ranks) <input id="bc_runs" type="number" min="1" value="5"></label>
       </div>
-      <div class="stats" id="bcStats"></div>
+      <div class="stats" id="bcStats" style="margin-top:16px"></div>
       <p class="muted">Context: site identification to start-up takes about 31.4 weeks on average
         (<a href="https://www.globenewswire.com/news-release/2018/03/07/1417625/0/en/first-comprehensive-clinical-site-initiation-benchmark-developed-by-tufts-center-for-the-study-of-drug-development-finds-study-startup-is-lengthy-and-inefficient.html" target="_blank" rel="noopener">Tufts CSDD, 2018</a>);
         11% of sites enroll no patients and 37% under-enroll
@@ -207,8 +334,9 @@ td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line
     </section>
   </section>
 </main>
+<footer>Prototype for DS5320. All sites, investigators and figures are synthetic. The agent recommends; the study manager decides, and no site is contacted.</footer>
 
-<div id="loading"><div><b>Matching…</b><div class="muted" id="loadingText"></div></div></div>
+<div id="loading"><div><div class="spinner"></div><b>Matching sites…</b><div class="muted" id="loadingText"></div></div></div>
 
 <script>
 const FIELDS = ["trial_id","sponsor","phase","therapeutic_area","title","indication","target_enrollment","sites_needed",
@@ -394,12 +522,12 @@ function card(c, rank) {
   const extra = h("div", {class: "sub hidden"});
   return h("article", {class: "card" + (isSel ? " selected" : "")},
     h("div", {class: "card-head"},
-      h("span", {class: "rank"}, `#${rank}`),
+      h("span", {class: "rank"}, `${rank}`),
       h("div", {}, h("h3", {}, siteLabel(c.site_id)), h("div", {class: "muted"}, [meta.type, meta.region].filter(Boolean).join(" · "))),
       c.label === "stretch" ? h("span", {class: "badge b-stretch"}, "Stretch") : null,
       h("span", {class: `badge b-${c.confidence}`}, `${c.confidence} confidence`),
       isSel ? h("span", {class: "badge b-selected"}, "Selected for feasibility") : null,
-      h("div", {class: "score"}, h("b", {}, c.local_score), h("div", {class: "muted"}, c.local_score !== c.match_score ? `match score (agent: ${c.match_score})` : "match score"))),
+      h("div", {class: "score"}, h("div", {class: "muted"}, "Match score", c.local_score !== c.match_score ? h("div", {}, `agent: ${c.match_score}`) : null), h("div", {class: "ring", style: `--v:${c.local_score}`}, h("b", {}, c.local_score)))),
     h("div", {class: "factors"}, FACTORS.map(([k, name]) =>
       h("div", {class: "factor"}, h("div", {class: "muted"}, `${name}: ${c.factor_scores[k]}`),
         h("div", {class: "bar"}, h("span", {style: `width:${c.factor_scores[k]}%`}))))),
@@ -482,8 +610,9 @@ function renderBusiness() {
 // ---------- start ----------
 (async () => {
   CFG = await api("/api/config");
+  $("mode").classList.toggle("live", CFG.mode !== "mock");
   $("mode").textContent = CFG.mode === "mock"
-    ? "Mock mode: rule-based stand-in, no model calls"
+    ? "Demo mode · rule-based stand-in"
     : `Live: ${CFG.model} (${CFG.effort} effort) · ${CFG.n_sites} sites${CFG.prefilter ? " · code pre-filter on" : ""}`;
   $("capList").replaceChildren(...CFG.capabilities.map(c => h("option", {value: c})));
   $("trialPick").replaceChildren(h("option", {value: ""}, "New trial (blank form)"),
