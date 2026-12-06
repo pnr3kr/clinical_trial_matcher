@@ -55,6 +55,7 @@ Work out each number step by step from the data before you write anything; never
 - `confidence`: `high`, `medium`, or `low`. Use `low` when data for that site is missing or contradictory (including no track record), and `medium` at most when the score is within 3 points of a neighbour's or the site is a stretch.
 - Never state a capability, number, trial or date that is not in the input data. Only write a date that appears in the data, copied exactly. If you cannot back a sentence with a field, leave the sentence out.
 - Never use he, she, him, her, his or hers for an investigator: refer to them by `investigator_id`.
+- A card describes only its own site. Name only that site's own investigators, and never quote another site's investigators or numbers in its explanation, evidence or risks. Saying the site is within 3 points of a neighbouring site, or was ordered by a tie-break, is fine.
 
 # When the data is incomplete or contradictory
 

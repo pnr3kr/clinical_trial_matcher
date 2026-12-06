@@ -234,7 +234,7 @@ def main():
         "Edge-case handling (every case, every run)": all(edge_pass.values()),
         "Constraint compliance (no violations)": not any(x["constraint_violations"] for _, _, x in all_runs),
         f"Consistency (same top 5 in >={min(4, args.runs)} of {args.runs})": all(r["consistency_ok"] for r in per_trial.values()),
-        "Repair (re-ranks correctly, change stated)": bool(repair and repair["ok"]),
+        "Repair (re-ranks correctly, change stated)": (bool(repair and repair["ok"]) if REPAIR_TRIAL in trial_ids else None),
         "Schema validity (every run)": not any(x["validation_errors"] for _, _, x in all_runs),
     }
     for tid, i, x in all_runs:
@@ -262,7 +262,7 @@ def main():
 
     md = [f"# Test report ({'MOCK - reference.py, not the LLM' if args.mock else cost['model']})", "",
           "| Measure | Result |", "| --- | --- |"]
-    md += [f"| {k} | {'PASS' if v else 'FAIL'} |" for k, v in measures.items()]
+    md += [f"| {k} | {'not run (needs ' + REPAIR_TRIAL + ')' if v is None else 'PASS' if v else 'FAIL'} |" for k, v in measures.items()]
     md += ["", "## Per trial", "", "| Trial | Expected | Top 5 by run | Consistency |", "| --- | --- | --- | --- |"]
     for tid, r in per_trial.items():
         runs = "<br>".join(f"{x['status']}: {', '.join(x['top5']) or '-'}" for x in r["runs"])
@@ -284,7 +284,7 @@ def main():
         {"measures": measures, "per_trial": per_trial, "edge_cases": edge_pass, "repair": repair,
          "cost": cost, "failures": failures}, indent=2, ensure_ascii=False) + "\n")
     print("\n" + report)
-    raise SystemExit(0 if all(measures.values()) else 1)
+    raise SystemExit(0 if all(v is not False for v in measures.values()) else 1)
 
 
 if __name__ == "__main__":
