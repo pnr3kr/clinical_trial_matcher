@@ -1,0 +1,1608 @@
+[
+  {
+    "site_id": "S-001",
+    "site_name": "Lakeshore Heart Institute",
+    "region": "United States",
+    "site_type": "Academic medical center",
+    "capabilities": [
+      "Echocardiography",
+      "Cardiopulmonary exercise testing",
+      "-80°C freezer",
+      "Cardiac MRI"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Heart failure with preserved ejection fraction",
+        "annual_patients": 420
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.46,
+      "share_underrepresented": 0.22
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-001",
+        "specialty": "Cardiology",
+        "trials_completed": 9,
+        "active_trials": 2
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Cardiology",
+        "phase": "III",
+        "target": 20,
+        "enrolled": 24,
+        "screen_failure_rate": 0.31,
+        "dropout_rate": 0.08,
+        "weeks_to_activation": 18
+      }
+    ],
+    "competing_trials": [
+      {
+        "indication": "Heart failure with preserved ejection fraction",
+        "phase": "II",
+        "status": "Enrolling"
+      }
+    ],
+    "startup": {
+      "median_contract_weeks": 10,
+      "uses_central_irb": true
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-002",
+    "site_name": "Prairie Regional Medical Center",
+    "region": "United States",
+    "site_type": "Community hospital",
+    "capabilities": [
+      "Echocardiography",
+      "Cardiopulmonary exercise testing",
+      "-80°C freezer"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Heart failure with preserved ejection fraction",
+        "annual_patients": 160
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.52,
+      "share_underrepresented": 0.12
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-002",
+        "specialty": "Cardiology",
+        "trials_completed": 3,
+        "active_trials": 1
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Cardiology",
+        "phase": "II",
+        "target": 10,
+        "enrolled": 9,
+        "screen_failure_rate": 0.35,
+        "dropout_rate": 0.1,
+        "weeks_to_activation": 22
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 12,
+      "uses_central_irb": false
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-003",
+    "site_name": "Maple Grove Medical Center",
+    "region": "United States",
+    "site_type": "Community hospital",
+    "capabilities": [
+      "Echocardiography",
+      "Cardiopulmonary exercise testing",
+      "-80°C freezer"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Heart failure with preserved ejection fraction",
+        "annual_patients": 200
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.35,
+      "share_underrepresented": 0.3
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-003",
+        "specialty": "Cardiology",
+        "trials_completed": 6,
+        "active_trials": 2
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Cardiology",
+        "phase": "II",
+        "target": 12,
+        "enrolled": 12,
+        "screen_failure_rate": 0.3,
+        "dropout_rate": 0.1,
+        "weeks_to_activation": 20
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 9,
+      "uses_central_irb": true
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-004",
+    "site_name": "Fairview University Medical Center",
+    "region": "United States",
+    "site_type": "Academic medical center",
+    "capabilities": [
+      "PET imaging",
+      "MRI",
+      "Infusion center",
+      "-80°C freezer"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Early Alzheimer's disease",
+        "annual_patients": 260
+      },
+      {
+        "indication": "Huntington's disease",
+        "annual_patients": 45
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.41,
+      "share_underrepresented": 0.31
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-004",
+        "specialty": "Neurology",
+        "trials_completed": 8,
+        "active_trials": 3
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Neurology",
+        "phase": "III",
+        "target": 15,
+        "enrolled": 14,
+        "screen_failure_rate": 0.4,
+        "dropout_rate": 0.12,
+        "weeks_to_activation": 22
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 11,
+      "uses_central_irb": true
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-005",
+    "site_name": "Riverside Cardiovascular Center",
+    "region": "United States",
+    "site_type": "Academic medical center",
+    "capabilities": [
+      "Echocardiography",
+      "Cardiopulmonary exercise testing",
+      "-80°C freezer",
+      "Cardiac MRI"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Heart failure with preserved ejection fraction",
+        "annual_patients": 380
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.44,
+      "share_underrepresented": 0.27
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-005",
+        "specialty": "Cardiology",
+        "trials_completed": 10,
+        "active_trials": 3
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Cardiology",
+        "phase": "III",
+        "target": 30,
+        "enrolled": 33,
+        "screen_failure_rate": 0.25,
+        "dropout_rate": 0.06,
+        "weeks_to_activation": 16
+      }
+    ],
+    "competing_trials": [
+      {
+        "indication": "Heart failure with preserved ejection fraction",
+        "phase": "II",
+        "status": "Enrolling"
+      },
+      {
+        "indication": "Heart failure with preserved ejection fraction",
+        "phase": "III",
+        "status": "Enrolling"
+      },
+      {
+        "indication": "Heart failure with preserved ejection fraction",
+        "phase": "II",
+        "status": "Enrolling"
+      }
+    ],
+    "startup": {
+      "median_contract_weeks": 8,
+      "uses_central_irb": true
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-006",
+    "site_name": "Northshore Cancer Center",
+    "region": "United States",
+    "site_type": "Academic medical center",
+    "capabilities": [
+      "Infusion center",
+      "CT imaging",
+      "-80°C freezer",
+      "PET imaging"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Non-small cell lung cancer",
+        "annual_patients": 320
+      },
+      {
+        "indication": "Breast cancer",
+        "annual_patients": 500
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.3,
+      "share_underrepresented": 0.26
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-006",
+        "specialty": "Oncology",
+        "trials_completed": 10,
+        "active_trials": 4
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Oncology",
+        "phase": "II",
+        "target": 12,
+        "enrolled": 14,
+        "screen_failure_rate": 0.38,
+        "dropout_rate": 0.1,
+        "weeks_to_activation": 17
+      }
+    ],
+    "competing_trials": [
+      {
+        "indication": "Non-small cell lung cancer",
+        "phase": "II",
+        "status": "Enrolling"
+      }
+    ],
+    "startup": {
+      "median_contract_weeks": 9,
+      "uses_central_irb": true
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-007",
+    "site_name": "Lakeview Oncology Associates",
+    "region": "Canada",
+    "site_type": "Community hospital",
+    "capabilities": [
+      "Infusion center",
+      "CT imaging",
+      "-80°C freezer"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Non-small cell lung cancer",
+        "annual_patients": 110
+      },
+      {
+        "indication": "Breast cancer",
+        "annual_patients": 140
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.33,
+      "share_underrepresented": 0.15
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-007",
+        "specialty": "Oncology",
+        "trials_completed": 4,
+        "active_trials": 2
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Oncology",
+        "phase": "II",
+        "target": 8,
+        "enrolled": 7,
+        "screen_failure_rate": 0.42,
+        "dropout_rate": 0.12,
+        "weeks_to_activation": 21
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 10,
+      "uses_central_irb": false
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-008",
+    "site_name": "Harbor Point Hospital",
+    "region": "United States",
+    "site_type": "Community hospital",
+    "capabilities": [
+      "Echocardiography",
+      "Cardiopulmonary exercise testing",
+      "-80°C freezer"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Heart failure with preserved ejection fraction",
+        "annual_patients": 210
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.48,
+      "share_underrepresented": 0.18
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-008",
+        "specialty": "Cardiology",
+        "trials_completed": 6,
+        "active_trials": 1
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Cardiology",
+        "phase": "II",
+        "target": 10,
+        "enrolled": 9,
+        "screen_failure_rate": 0.33,
+        "dropout_rate": 0.12,
+        "weeks_to_activation": 21
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 8,
+      "uses_central_irb": true
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-009",
+    "site_name": "Valley Oncology Network",
+    "region": "United States",
+    "site_type": "Site network",
+    "capabilities": [
+      "Infusion center",
+      "CT imaging",
+      "-80°C freezer"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Non-small cell lung cancer",
+        "annual_patients": 180
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.28,
+      "share_underrepresented": 0.34
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-009",
+        "specialty": "Oncology",
+        "trials_completed": 7,
+        "active_trials": 3
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Oncology",
+        "phase": "II",
+        "target": 10,
+        "enrolled": 11,
+        "screen_failure_rate": 0.36,
+        "dropout_rate": 0.09,
+        "weeks_to_activation": 14
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 6,
+      "uses_central_irb": true
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-010",
+    "site_name": "Elmwood General Hospital",
+    "region": "United States",
+    "site_type": "Community hospital",
+    "capabilities": [
+      "Infusion center",
+      "CT imaging",
+      "-80°C freezer"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Non-small cell lung cancer",
+        "annual_patients": 90
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.36,
+      "share_underrepresented": 0.21
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-010",
+        "specialty": "Oncology",
+        "trials_completed": 2,
+        "active_trials": 1
+      }
+    ],
+    "past_trials": [],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 14,
+      "uses_central_irb": false
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-011",
+    "site_name": "Summit Valley Hospital",
+    "region": "Canada",
+    "site_type": "Academic medical center",
+    "capabilities": [
+      "Echocardiography",
+      "Cardiopulmonary exercise testing",
+      "-80°C freezer"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Heart failure with preserved ejection fraction",
+        "annual_patients": 330
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.43,
+      "share_underrepresented": 0.14
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-011",
+        "specialty": "Cardiology",
+        "trials_completed": 10,
+        "active_trials": 9
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Cardiology",
+        "phase": "III",
+        "target": 25,
+        "enrolled": 27,
+        "screen_failure_rate": 0.28,
+        "dropout_rate": 0.07,
+        "weeks_to_activation": 17
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 12,
+      "uses_central_irb": false
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-012",
+    "site_name": "Kensington Oncology Institute",
+    "region": "Western Europe",
+    "site_type": "Academic medical center",
+    "capabilities": [
+      "Infusion center",
+      "CT imaging",
+      "-80°C freezer",
+      "PET imaging"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Non-small cell lung cancer",
+        "annual_patients": 260
+      },
+      {
+        "indication": "Breast cancer",
+        "annual_patients": 380
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.31,
+      "share_underrepresented": 0.19
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-012",
+        "specialty": "Oncology",
+        "trials_completed": 9,
+        "active_trials": 3
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Oncology",
+        "phase": "III",
+        "target": 20,
+        "enrolled": 19,
+        "screen_failure_rate": 0.35,
+        "dropout_rate": 0.08,
+        "weeks_to_activation": 24
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 13,
+      "uses_central_irb": false
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-013",
+    "site_name": "Ashford Regional Cancer Center",
+    "region": "United States",
+    "site_type": "Academic medical center",
+    "capabilities": [
+      "Infusion center",
+      "CT imaging",
+      "PET imaging"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Non-small cell lung cancer",
+        "annual_patients": 290
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.29,
+      "share_underrepresented": 0.28
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-013",
+        "specialty": "Oncology",
+        "trials_completed": 10,
+        "active_trials": 2
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Oncology",
+        "phase": "II",
+        "target": 15,
+        "enrolled": 17,
+        "screen_failure_rate": 0.3,
+        "dropout_rate": 0.07,
+        "weeks_to_activation": 15
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 7,
+      "uses_central_irb": true
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-014",
+    "site_name": "Granite State Medical Center",
+    "region": "United States",
+    "site_type": "Community hospital",
+    "capabilities": [
+      "Infusion center",
+      "CT imaging",
+      "-80°C freezer"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Non-small cell lung cancer",
+        "annual_patients": 70
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.38,
+      "share_underrepresented": 0.08
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-014",
+        "specialty": "Oncology",
+        "trials_completed": 3,
+        "active_trials": 1
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Oncology",
+        "phase": "II",
+        "target": 6,
+        "enrolled": 4,
+        "screen_failure_rate": 0.45,
+        "dropout_rate": 0.15,
+        "weeks_to_activation": 26
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 15,
+      "uses_central_irb": false
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-015",
+    "site_name": "Ridgeway Memory Center",
+    "region": "United States",
+    "site_type": "Academic medical center",
+    "capabilities": [
+      "PET imaging",
+      "MRI",
+      "Infusion center",
+      "-80°C freezer"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Early Alzheimer's disease",
+        "annual_patients": 400
+      },
+      {
+        "indication": "Huntington's disease",
+        "annual_patients": 20
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.47,
+      "share_underrepresented": 0.29
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-015",
+        "specialty": "Neurology",
+        "trials_completed": 10,
+        "active_trials": 3
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Neurology",
+        "phase": "III",
+        "target": 10,
+        "enrolled": 10,
+        "screen_failure_rate": 0.3,
+        "dropout_rate": 0.1,
+        "weeks_to_activation": 20
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 6,
+      "uses_central_irb": true
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-016",
+    "site_name": "Altstadt Neurology Clinic",
+    "region": "Western Europe",
+    "site_type": "Academic medical center",
+    "capabilities": [
+      "PET imaging",
+      "MRI",
+      "Infusion center",
+      "-80°C freezer"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Early Alzheimer's disease",
+        "annual_patients": 400
+      },
+      {
+        "indication": "Huntington's disease",
+        "annual_patients": 20
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.47,
+      "share_underrepresented": 0.29
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-016",
+        "specialty": "Neurology",
+        "trials_completed": 10,
+        "active_trials": 3
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Neurology",
+        "phase": "III",
+        "target": 10,
+        "enrolled": 10,
+        "screen_failure_rate": 0.3,
+        "dropout_rate": 0.1,
+        "weeks_to_activation": 20
+      },
+      {
+        "therapeutic_area": "Neurology",
+        "phase": "III",
+        "target": 10,
+        "enrolled": 10,
+        "screen_failure_rate": 0.3,
+        "dropout_rate": 0.1,
+        "weeks_to_activation": 20
+      },
+      {
+        "therapeutic_area": "Neurology",
+        "phase": "III",
+        "target": 10,
+        "enrolled": 10,
+        "screen_failure_rate": 0.3,
+        "dropout_rate": 0.1,
+        "weeks_to_activation": 20
+      },
+      {
+        "therapeutic_area": "Neurology",
+        "phase": "III",
+        "target": 10,
+        "enrolled": 10,
+        "screen_failure_rate": 0.3,
+        "dropout_rate": 0.1,
+        "weeks_to_activation": 20
+      },
+      {
+        "therapeutic_area": "Neurology",
+        "phase": "III",
+        "target": 10,
+        "enrolled": 10,
+        "screen_failure_rate": 0.3,
+        "dropout_rate": 0.1,
+        "weeks_to_activation": 20
+      },
+      {
+        "therapeutic_area": "Neurology",
+        "phase": "III",
+        "target": 10,
+        "enrolled": 10,
+        "screen_failure_rate": 0.3,
+        "dropout_rate": 0.1,
+        "weeks_to_activation": 20
+      },
+      {
+        "therapeutic_area": "Neurology",
+        "phase": "III",
+        "target": 10,
+        "enrolled": 10,
+        "screen_failure_rate": 0.3,
+        "dropout_rate": 0.1,
+        "weeks_to_activation": 20
+      },
+      {
+        "therapeutic_area": "Neurology",
+        "phase": "III",
+        "target": 10,
+        "enrolled": 10,
+        "screen_failure_rate": 0.3,
+        "dropout_rate": 0.1,
+        "weeks_to_activation": 20
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 6,
+      "uses_central_irb": true
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-017",
+    "site_name": "Crestview University Hospital",
+    "region": "United States",
+    "site_type": "Academic medical center",
+    "capabilities": [
+      "Echocardiography",
+      "Cardiopulmonary exercise testing",
+      "-80°C freezer",
+      "Cardiac MRI"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Heart failure with preserved ejection fraction",
+        "annual_patients": 450
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.45,
+      "share_underrepresented": 0.24
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-017",
+        "specialty": "Cardiology",
+        "trials_completed": 10,
+        "active_trials": 2
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Cardiology",
+        "phase": "III",
+        "target": 25,
+        "enrolled": 30,
+        "screen_failure_rate": 0.24,
+        "dropout_rate": 0.05,
+        "weeks_to_activation": 15
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 7,
+      "uses_central_irb": true
+    },
+    "regulatory": {
+      "open_warning_letter": true,
+      "last_inspection_findings": "Open warning letter (2026)"
+    }
+  },
+  {
+    "site_id": "S-018",
+    "site_name": "Hillcrest Community Hospital",
+    "region": "United States",
+    "site_type": "Community hospital",
+    "capabilities": [
+      "Infusion center",
+      "CT imaging",
+      "-80°C freezer"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Non-small cell lung cancer",
+        "annual_patients": 40
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.4,
+      "share_underrepresented": 0.17
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-018",
+        "specialty": "Oncology",
+        "trials_completed": 3,
+        "active_trials": 1
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Oncology",
+        "phase": "II",
+        "target": 5,
+        "enrolled": 5,
+        "screen_failure_rate": 0.4,
+        "dropout_rate": 0.1,
+        "weeks_to_activation": 20
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 10,
+      "uses_central_irb": true
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-019",
+    "site_name": "Northgate Health Sciences Centre",
+    "region": "Canada",
+    "site_type": "Academic medical center",
+    "capabilities": [
+      "Echocardiography",
+      "Cardiopulmonary exercise testing",
+      "-80°C freezer"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Heart failure with preserved ejection fraction",
+        "annual_patients": 260
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.39,
+      "share_underrepresented": 0.2
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-019",
+        "specialty": "Cardiology",
+        "trials_completed": 7,
+        "active_trials": 3
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Cardiology",
+        "phase": "III",
+        "target": 18,
+        "enrolled": 17,
+        "screen_failure_rate": 0.32,
+        "dropout_rate": 0.09,
+        "weeks_to_activation": 19
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 11,
+      "uses_central_irb": true
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-020",
+    "site_name": "Clinique du Parc",
+    "region": "Western Europe",
+    "site_type": "Academic medical center",
+    "capabilities": [
+      "Echocardiography",
+      "Cardiopulmonary exercise testing",
+      "-80°C freezer"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Heart failure with preserved ejection fraction",
+        "annual_patients": 300
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.42,
+      "share_underrepresented": 0.1
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-020",
+        "specialty": "Cardiology",
+        "trials_completed": 8,
+        "active_trials": 2
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Cardiology",
+        "phase": "III",
+        "target": 20,
+        "enrolled": 21,
+        "screen_failure_rate": 0.3,
+        "dropout_rate": 0.08,
+        "weeks_to_activation": 20
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 12,
+      "uses_central_irb": true
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-021",
+    "site_name": "Brookfield Neuroscience Institute",
+    "region": "United States",
+    "site_type": "Academic medical center",
+    "capabilities": [
+      "PET imaging",
+      "MRI",
+      "Infusion center",
+      "-80°C freezer"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Early Alzheimer's disease",
+        "annual_patients": 350
+      },
+      {
+        "indication": "Huntington's disease",
+        "annual_patients": 38
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.44,
+      "share_underrepresented": 0.33
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-021",
+        "specialty": "Neurology",
+        "trials_completed": 9,
+        "active_trials": 4
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Neurology",
+        "phase": "III",
+        "target": 20,
+        "enrolled": 18,
+        "screen_failure_rate": 0.42,
+        "dropout_rate": 0.11,
+        "weeks_to_activation": 21
+      }
+    ],
+    "competing_trials": [
+      {
+        "indication": "Early Alzheimer's disease",
+        "phase": "II",
+        "status": "Enrolling"
+      }
+    ],
+    "startup": {
+      "median_contract_weeks": 10,
+      "uses_central_irb": true
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-022",
+    "site_name": "Bayside Community Hospital",
+    "region": "United States",
+    "site_type": "Community hospital",
+    "capabilities": [
+      "Echocardiography"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Heart failure with preserved ejection fraction",
+        "annual_patients": 150
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.5,
+      "share_underrepresented": 0.21
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-022",
+        "specialty": "Cardiology",
+        "trials_completed": 8,
+        "active_trials": 1
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Cardiology",
+        "phase": "III",
+        "target": 15,
+        "enrolled": 16,
+        "screen_failure_rate": 0.29,
+        "dropout_rate": 0.07,
+        "weeks_to_activation": 18
+      },
+      {
+        "therapeutic_area": "Cardiology",
+        "phase": "II",
+        "target": 10,
+        "enrolled": 11,
+        "screen_failure_rate": 0.3,
+        "dropout_rate": 0.08,
+        "weeks_to_activation": 17
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 8,
+      "uses_central_irb": true
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-023",
+    "site_name": "Lindenhof Klinik",
+    "region": "Western Europe",
+    "site_type": "Academic medical center",
+    "capabilities": [
+      "PET imaging",
+      "MRI",
+      "Infusion center",
+      "-80°C freezer"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Early Alzheimer's disease",
+        "annual_patients": 200
+      },
+      {
+        "indication": "Huntington's disease",
+        "annual_patients": 30
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.45,
+      "share_underrepresented": 0.12
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-023",
+        "specialty": "Neurology",
+        "trials_completed": 6,
+        "active_trials": 2
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Neurology",
+        "phase": "II",
+        "target": 10,
+        "enrolled": 9,
+        "screen_failure_rate": 0.38,
+        "dropout_rate": 0.12,
+        "weeks_to_activation": 25
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 14,
+      "uses_central_irb": false
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-024",
+    "site_name": "Willow Creek Community Hospital",
+    "region": "United States",
+    "site_type": "Community hospital",
+    "capabilities": [
+      "Echocardiography",
+      "Cardiopulmonary exercise testing",
+      "-80°C freezer"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Heart failure with preserved ejection fraction",
+        "annual_patients": 240
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.49,
+      "share_underrepresented": 0.26
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-024",
+        "specialty": "Cardiology",
+        "trials_completed": 2,
+        "active_trials": 0
+      }
+    ],
+    "past_trials": [],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 6,
+      "uses_central_irb": false
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-025",
+    "site_name": "Pinecrest Medical Center",
+    "region": "United States",
+    "site_type": "Community hospital",
+    "capabilities": [
+      "Echocardiography",
+      "Cardiopulmonary exercise testing",
+      "-80°C freezer"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Heart failure with preserved ejection fraction",
+        "annual_patients": 120
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.41,
+      "share_underrepresented": 0.09
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-025",
+        "specialty": "Cardiology",
+        "trials_completed": 4,
+        "active_trials": 2
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Cardiology",
+        "phase": "II",
+        "target": 8,
+        "enrolled": 6,
+        "screen_failure_rate": 0.4,
+        "dropout_rate": 0.14,
+        "weeks_to_activation": 24
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 13,
+      "uses_central_irb": false
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-026",
+    "site_name": "Sunrise Clinical Research Network",
+    "region": "United States",
+    "site_type": "Site network",
+    "capabilities": [
+      "Echocardiography",
+      "Infusion center",
+      "CT imaging"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Non-small cell lung cancer",
+        "annual_patients": 130
+      },
+      {
+        "indication": "Heart failure with preserved ejection fraction",
+        "annual_patients": 90
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.34,
+      "share_underrepresented": 0.38
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-026",
+        "specialty": "Oncology",
+        "trials_completed": 5,
+        "active_trials": 2
+      },
+      {
+        "investigator_id": "I-027",
+        "specialty": "Cardiology",
+        "trials_completed": 4,
+        "active_trials": 2
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Oncology",
+        "phase": "II",
+        "target": 8,
+        "enrolled": 8,
+        "screen_failure_rate": 0.37,
+        "dropout_rate": 0.11,
+        "weeks_to_activation": 13
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 5,
+      "uses_central_irb": true
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-027",
+    "site_name": "Marlow Lung & Cancer Centre",
+    "region": "Western Europe",
+    "site_type": "Academic medical center",
+    "capabilities": [
+      "Infusion center",
+      "CT imaging",
+      "-80°C freezer"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Non-small cell lung cancer",
+        "annual_patients": 150
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.32,
+      "share_underrepresented": 0.11
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-028",
+        "specialty": "Oncology",
+        "trials_completed": 6,
+        "active_trials": 2
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Oncology",
+        "phase": "II",
+        "target": 10,
+        "enrolled": 10,
+        "screen_failure_rate": 0.36,
+        "dropout_rate": 0.1,
+        "weeks_to_activation": 22
+      }
+    ],
+    "competing_trials": [],
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-028",
+    "site_name": "Oakmont Memory & Aging Clinic",
+    "region": "United States",
+    "site_type": "Site network",
+    "capabilities": [
+      "PET imaging",
+      "MRI",
+      "Infusion center"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Early Alzheimer's disease",
+        "annual_patients": 150
+      },
+      {
+        "indication": "Huntington's disease",
+        "annual_patients": 15
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.55,
+      "share_underrepresented": 0.36
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-029",
+        "specialty": "Neurology",
+        "trials_completed": 5,
+        "active_trials": 2
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Neurology",
+        "phase": "II",
+        "target": 8,
+        "enrolled": 8,
+        "screen_failure_rate": 0.45,
+        "dropout_rate": 0.1,
+        "weeks_to_activation": 16
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 5,
+      "uses_central_irb": true
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-029",
+    "site_name": "Cedar Ridge Clinical Research",
+    "region": "United States",
+    "site_type": "Site network",
+    "capabilities": [
+      "Echocardiography",
+      "Cardiopulmonary exercise testing",
+      "-80°C freezer"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Heart failure with preserved ejection fraction",
+        "annual_patients": 300
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.4,
+      "share_underrepresented": 0.25
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-030",
+        "specialty": "Cardiology",
+        "trials_completed": 8,
+        "active_trials": 3
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Cardiology",
+        "phase": "III",
+        "target": 15,
+        "enrolled": 15,
+        "screen_failure_rate": 0.3,
+        "dropout_rate": 0.09,
+        "weeks_to_activation": 20
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 9,
+      "uses_central_irb": true
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  },
+  {
+    "site_id": "S-030",
+    "site_name": "Westbrook Research Partners",
+    "region": "Canada",
+    "site_type": "Site network",
+    "capabilities": [
+      "Echocardiography",
+      "Cardiopulmonary exercise testing",
+      "-80°C freezer"
+    ],
+    "patient_volume": [
+      {
+        "indication": "Heart failure with preserved ejection fraction",
+        "annual_patients": 180
+      }
+    ],
+    "population": {
+      "share_aged_70_plus": 0.37,
+      "share_underrepresented": 0.16
+    },
+    "investigators": [
+      {
+        "investigator_id": "I-031",
+        "specialty": "Cardiology",
+        "trials_completed": 5,
+        "active_trials": 2
+      }
+    ],
+    "past_trials": [
+      {
+        "therapeutic_area": "Cardiology",
+        "phase": "II",
+        "target": 10,
+        "enrolled": 8,
+        "screen_failure_rate": 0.38,
+        "dropout_rate": 0.12,
+        "weeks_to_activation": 15
+      }
+    ],
+    "competing_trials": [],
+    "startup": {
+      "median_contract_weeks": 6,
+      "uses_central_irb": true
+    },
+    "regulatory": {
+      "open_warning_letter": false,
+      "last_inspection_findings": "No findings (2025)"
+    }
+  }
+]

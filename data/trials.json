@@ -1,0 +1,167 @@
+[
+  {
+    "trial_id": "T-201",
+    "title": "Phase III study of an oral drug for heart failure with preserved ejection fraction",
+    "sponsor": "Northwind Therapeutics",
+    "phase": "III",
+    "therapeutic_area": "Cardiology",
+    "indication": "Heart failure with preserved ejection fraction",
+    "key_inclusion": [
+      "Age 50 or older",
+      "Ejection fraction 50% or higher",
+      "NYHA class II to III"
+    ],
+    "key_exclusion": [
+      "Dialysis",
+      "Heart transplant"
+    ],
+    "target_enrollment": 600,
+    "sites_needed": 40,
+    "enrollment_start": "2027-04-01",
+    "enrollment_end": "2028-03-31",
+    "required_capabilities": [
+      "Echocardiography",
+      "Cardiopulmonary exercise testing",
+      "-80°C freezer"
+    ],
+    "regions": [
+      "United States",
+      "Canada"
+    ],
+    "enrollment_goals": "At least 40% of patients aged 70 or older",
+    "enrollment_goal_field": "share_aged_70_plus",
+    "enrollment_goal_min": 0.4,
+    "notes": "Sponsor prefers sites that have used a central IRB."
+  },
+  {
+    "trial_id": "T-202",
+    "title": "Phase II study of a targeted therapy in advanced non-small cell lung cancer",
+    "sponsor": "Bluefin Oncology",
+    "phase": "II",
+    "therapeutic_area": "Oncology",
+    "indication": "Non-small cell lung cancer",
+    "key_inclusion": [
+      "Stage IIIB or IV",
+      "Confirmed target mutation",
+      "At least one prior therapy"
+    ],
+    "key_exclusion": [
+      "Untreated brain metastases"
+    ],
+    "target_enrollment": 240,
+    "sites_needed": 20,
+    "enrollment_start": "2027-03-01",
+    "enrollment_end": "2028-02-28",
+    "required_capabilities": [
+      "Infusion center",
+      "CT imaging",
+      "-80°C freezer"
+    ],
+    "regions": [
+      "United States",
+      "Canada",
+      "Western Europe"
+    ],
+    "enrollment_goals": null,
+    "enrollment_goal_field": null,
+    "enrollment_goal_min": null,
+    "notes": "Tumor samples must be stored frozen for central testing."
+  },
+  {
+    "trial_id": "T-203",
+    "title": "Phase III study of an antibody infusion in early Alzheimer's disease",
+    "sponsor": "Larkspur Biosciences",
+    "phase": "III",
+    "therapeutic_area": "Neurology",
+    "indication": "Early Alzheimer's disease",
+    "key_inclusion": [
+      "Age 55 to 85",
+      "Amyloid-positive PET scan",
+      "Mild cognitive impairment or mild dementia"
+    ],
+    "key_exclusion": [
+      "Prior stroke",
+      "Anticoagulant use"
+    ],
+    "target_enrollment": 900,
+    "sites_needed": 60,
+    "enrollment_start": "2027-06-01",
+    "enrollment_end": "2029-05-31",
+    "required_capabilities": [
+      "PET imaging",
+      "MRI",
+      "Infusion center"
+    ],
+    "regions": [
+      "United States",
+      "Western Europe"
+    ],
+    "enrollment_goals": "At least 25% of patients from groups underrepresented in Alzheimer's trials",
+    "enrollment_goal_field": "share_underrepresented",
+    "enrollment_goal_min": 0.25,
+    "notes": "Monthly infusions; MRI safety monitoring every 3 months."
+  },
+  {
+    "trial_id": "T-204",
+    "title": "Phase II study of a gene-silencing therapy in Huntington's disease",
+    "sponsor": "Corrigan Genetics",
+    "phase": "II",
+    "therapeutic_area": "Neurology",
+    "indication": "Huntington's disease",
+    "key_inclusion": [
+      "Genetically confirmed Huntington's disease",
+      "Early-stage symptoms"
+    ],
+    "key_exclusion": [
+      "Prior gene therapy"
+    ],
+    "target_enrollment": 120,
+    "sites_needed": 8,
+    "enrollment_start": "2027-05-01",
+    "enrollment_end": "2028-10-31",
+    "required_capabilities": [
+      "MRI"
+    ],
+    "regions": [
+      "United States",
+      "Canada",
+      "Western Europe"
+    ],
+    "enrollment_goals": null,
+    "enrollment_goal_field": null,
+    "enrollment_goal_min": null,
+    "notes": "Rare disease; the sponsor expects few sites to qualify."
+  },
+  {
+    "trial_id": "T-205",
+    "title": "Phase III study of an oral therapy in HER2-negative breast cancer",
+    "sponsor": "Bluefin Oncology",
+    "phase": "III",
+    "therapeutic_area": "Oncology",
+    "indication": "Breast cancer",
+    "key_inclusion": [
+      "HER2-negative",
+      "Postmenopausal"
+    ],
+    "key_exclusion": [
+      "Prior CDK4/6 inhibitor"
+    ],
+    "target_enrollment": null,
+    "sites_needed": 30,
+    "enrollment_start": "2027-09-01",
+    "enrollment_end": "2029-08-31",
+    "required_capabilities": [
+      "Infusion center",
+      "CT imaging"
+    ],
+    "regions": [
+      "United States",
+      "Canada",
+      "Western Europe"
+    ],
+    "enrollment_goals": null,
+    "enrollment_goal_field": null,
+    "enrollment_goal_min": null,
+    "notes": "Target enrollment still being agreed with regulators."
+  }
+]

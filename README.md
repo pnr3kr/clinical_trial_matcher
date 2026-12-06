@@ -1,8 +1,10 @@
-# Project Staffing Matcher
+# Clinical Trial Site Matcher
 
-Prototype for DS5320 P4. An LLM agent reads an open project role and 30 synthetic employee records, ranks the best 3 to 5 candidates, explains each ranking with evidence from the data, and returns a shortlist for the project manager (PM), who makes the final decision.
+Prototype for DS5320 P4. An LLM agent helps a sponsor's study manager pick hospitals and research sites for a new clinical trial. It reads one trial's requirements and 30 synthetic site profiles, ranks up to 10 sites to send a feasibility questionnaire to, explains each ranking with evidence from the data, and lists every site it ruled out and why. The study manager makes the final decision; the agent never contacts a site.
 
-This repo covers build stages 1 to 5 of the spec: dataset, system prompt, runner, test harness and the web interface. `RUN_LOG.md` (stage 6) holds the test history.
+`SPEC.md` is the full design: the problem, the sourced time and cost figures, the matching factors, the edge cases and the in-house vs product business case. `RUN_LOG.md` holds the test history.
+
+All site names, investigators and numbers are invented. There is no patient-level data anywhere in the project.
 
 ## Setup (about 5 minutes)
 
@@ -11,8 +13,8 @@ You need Python 3.10 or newer and the API key, which Tristen sends you privately
 1. Get the code:
 
    ```bash
-   git clone https://github.com/pnr3kr/project_staffing_matcher.git
-   cd project_staffing_matcher
+   git clone https://github.com/pnr3kr/clinical_trial_matcher.git
+   cd clinical_trial_matcher
    ```
 
 2. Install the two libraries:
@@ -41,65 +43,68 @@ python3 app.py
 
 Then open http://localhost:8000 in your browser. Stop it with Ctrl+C in the terminal. It runs only on your laptop; nobody else can reach it.
 
-To click around without calling the model (instant and free, good for rehearsing), start it in mock mode instead. Mock mode uses the rule-based stand-in, so the explanations are plain and formulaic:
+To click around without calling the model (instant and free, good for rehearsing), start it in mock mode. Mock mode uses the rule-based stand-in in `reference.py`, so the explanations are plain and formulaic and the cost figures show $0:
 
 ```bash
 python3 app.py --mock
 ```
 
-A demo walk-through that shows how the PM and the agent share control:
+A demo walk-through:
 
-1. **Role request.** Pick `R-101` from the dropdown, or fill in a new role, then click **Review requirements**. The page shows back exactly what the agent will match on. Edit anything, then click **Run match**. A live match takes 30 to 60 seconds.
-2. **Shortlist.** One card per candidate: rank, match score, the three factor scores, the explanation, gaps or risks, a confidence badge, and the evidence behind each claim (click "Evidence from the data"). Stretch candidates have a red **Stretch** label.
-3. **Card actions.** **Accept** only marks your choice; it notifies nobody. **Reject** asks for a reason, then the agent re-ranks without that person and lists what changed. **Ask for more info** either saves a follow-up note (the agent never contacts employees) or sends what you know to the agent as a correction.
+1. **Trial request.** Pick `T-201` (heart failure, Phase III) from the dropdown, or fill in a new trial, then click **Review requirements**. The page shows back exactly what the agent will match on, including the per-site target (target enrollment ÷ sites needed) and the minimum patient volume (5 times that). Edit anything, then click **Run match**. A live match takes about 30 to 90 seconds.
+2. **Shortlist.** One card per site: rank, match score, the four factor scores (patient access, track record, start-up speed, investigator fit), the explanation, risks, a confidence badge, and the evidence behind each claim. Sites that miss exactly one requirement have a red **Stretch** label. "How to read a card" explains the numbers.
+3. **Card actions.** **Select for feasibility** only marks your choice; it contacts nobody. **Reject** asks for a reason, then the agent re-ranks without that site and lists what changed. **Ask for more info** either saves a question for the site or sends what you know to the agent as a correction.
 4. **Weights.** The sliders re-rank instantly from the agent's factor scores, with no new model call. **Ask the agent to re-rank with these weights** sends them to the model instead.
-5. **Filtered out.** Expand it to see everyone who was excluded and why.
-6. **Warnings.** Try `R-105` (no end date: the agent asks one question instead of ranking) and `R-104` (no one has Graph analytics: no match, with stretch candidates only).
-7. **Send a correction to the agent.** Free text, for example "Accept candidates two levels from the role's seniority for this role." The agent re-ranks and says what changed.
+5. **Filtered out.** Every site that failed a hard requirement, with the reason.
+6. **Warnings.** Try `T-204` (Huntington's: no site qualifies, so the agent says so and shows stretch sites only) and `T-205` (no target enrollment: the agent asks one question instead of ranking).
+7. **Send a correction to the agent.** Free text, for example "S-011 just closed two of its heart failure trials." The agent re-ranks and says what changed.
+8. **Business case.** Time and cost of this run, the estimated cost if the sponsor had 1,000 sites in its database (with and without a code pre-filter), and a calculator: enter the manual shortlisting time and trials per year to get hours saved per year and model cost per year. Sources are linked.
 
-Every action is logged: PM actions in `logs/pm_actions.jsonl`, corrections in `logs/corrections.jsonl`, and model calls with tokens and cost in `logs/runs.jsonl`.
+Every action is logged: study manager actions in `logs/actions.jsonl`, corrections in `logs/corrections.jsonl`, and model calls with tokens and cost in `logs/runs.jsonl`.
 
 ## Running from the terminal
 
-**Match one role** and print the shortlist JSON:
+**Match one trial** and print the shortlist JSON:
 
 ```bash
-python3 runner.py --role R-101
+python3 runner.py --trial T-201
 ```
 
-Roles are `R-101` to `R-105` (see `data/roles.json`). Each run takes about 30 to 60 seconds and costs under one cent. The result is also saved to `outputs/R-101.latest.json`.
+Trials are `T-201` to `T-205` (see `data/trials.json`). The result is also saved to `outputs/T-201.latest.json`.
 
-**Re-rank after a PM correction.** Write the corrections to a JSON file, for example `fix.json`:
+**Re-rank after a correction.** Write the corrections to a JSON file, for example `fix.json`:
 
 ```json
-[{"type": "reject", "employee_id": "E-005", "reason": "Client asked for someone new to the account."}]
+[{"type": "reject", "site_id": "S-001", "reason": "Too many competing heart failure trials."}]
 ```
 
-Run the role first, then re-run it with the corrections. The agent re-ranks and lists what changed in `changes_from_previous`:
+Run the trial first, then re-run it with the corrections. The agent re-ranks and lists what changed:
 
 ```bash
-python3 runner.py --role R-102
+python3 runner.py --trial T-201
 ```
 
 ```bash
-python3 runner.py --role R-102 --corrections fix.json
+python3 runner.py --trial T-201 --corrections fix.json
 ```
 
-Other correction types the prompt understands: correcting a skill or allocation value, changing the weights (`{"type": "set_weights", "weights": {"skills": 60, "availability": 20, "past_work": 20}}`), or relaxing a hard constraint. Write them in plain JSON; the model reads them as text.
+Another correction type: changing the weights, `{"type": "set_weights", "weights": {"patient_access": 50, "track_record": 20, "startup_speed": 20, "investigator_fit": 10}}`. Free-text corrections also work; the model reads them as text.
 
-**Run the full test suite** (spec section 10): every role 5 times plus one repair test, 26 calls, about 15 minutes, about $0.20:
+**Pre-filter.** `--prefilter` (on `runner.py`, `harness.py` and `app.py`) drops sites that fail two or more hard requirements in code before the model sees them, which is how the agent would scale to thousands of sites. Dropped sites are still listed in "Filtered out".
+
+**Run the full test suite** (spec section 11): every trial 5 times plus one repair test:
 
 ```bash
 python3 harness.py
 ```
 
-For a quicker check, use one run per role (about 3 minutes, about 4 cents):
+For a quicker check, one run per trial:
 
 ```bash
 python3 harness.py --runs 1
 ```
 
-**Without an API key**, `--mock` swaps the LLM for the rule-based reference scorer, so you can check that the plumbing works:
+**Without an API key**, `--mock` swaps the model for the rule-based reference scorer, so you can check that the plumbing works:
 
 ```bash
 python3 harness.py --mock
@@ -107,10 +112,9 @@ python3 harness.py --mock
 
 ## Reading the results
 
-- `results/report.md`: pass or fail for each section 10 measure, top 3 per role per run, each edge case, the repair test, token and cost summary, and a list of every failed case.
+- `results/report.md`: pass or fail for each measure (top-5 overlap, explanation accuracy, edge cases, hard-constraint compliance, consistency, repair, schema validity), the top 5 per trial per run, each edge case, the repair test, token and cost summary, and every failed case.
 - `results/outputs/`: the raw JSON from every run.
-- `logs/runs.jsonl`: one line per API call with `run_id`, `role_id`, model, timestamp, input and output tokens, number of employees, estimated cost, and an estimate for a 500-employee firm (spec section 12).
-- `logs/corrections.jsonl`: every PM correction and the change it caused, for the process book.
+- `logs/runs.jsonl`: one line per API call with run id, trial id, model, timestamp, tokens, sites sent, cost, and the estimated cost at 1,000 sites.
 
 These folders are created when you run things and are not committed.
 
@@ -118,40 +122,61 @@ These folders are created when you run things and are not committed.
 
 | File | What it is |
 | --- | --- |
+| `SPEC.md` | The design spec, with sourced figures and the business case |
 | `app.py`, `static/index.html` | The web interface: a small local server and a single page |
-| `prompts/system_prompt.md` | The matching prompt: role, rules, scoring methods, guardrails, output schema |
-| `data/employees.json`, `data/roles.json` | 30 employees and 5 roles, all synthetic |
-| `data/answer_key.json` | Expected top 3 per role, the edge case each record tests, and the purpose of every employee record |
+| `prompts/system_prompt.md` | The matching prompt: role, hard requirements, scoring formulas, guardrails, output schema |
+| `data/sites.json`, `data/trials.json` | 30 sites and 5 trials, all synthetic |
+| `data/answer_key.json` | Expected status and top 5 per trial, the edge cases, and the purpose of every site record |
 | `data/build_dataset.py` | Regenerates the three data files |
 | `runner.py` | Calls the model, validates the output, logs tokens and cost |
 | `schema.py` | The output JSON schema and extra validation rules |
 | `harness.py` | Test harness that scores runs against the answer key |
-| `reference.py` | Rule-based version of the matching logic, used to draft the answer key, check constraint compliance, and power `--mock` |
-| `RUN_LOG.md` | Test history: failures found, the prompt change that fixed each one, and costs |
+| `reference.py` | Rule-based version of the matching logic, used for the answer key, the compliance check, the pre-filter and `--mock` |
+| `RUN_LOG.md` | Test history: failures found, the fix for each, and costs |
 
-## Planted edge cases (spec section 9)
+## How a match is decided
 
-| Edge case | Role | Employee(s) | Expected behaviour |
+Hard requirements (fail one and the site is filtered out; fail exactly one and it can be a stretch site when fewer than 10 sites qualify):
+
+- every required capability (for example echocardiography, PET imaging, a -80°C freezer)
+- in one of the trial's regions
+- at least one investigator in the trial's therapeutic area
+- sees at least 5 times the per-site target of patients with the disease each year
+- no open FDA warning letter
+
+Qualified sites are scored 0 to 100 on four factors, combined with default weights:
+
+| Factor | Weight | Based on |
+| --- | --- | --- |
+| Patient access | 35 | Patients a year with the disease, discounted for competing trials at the site |
+| Track record | 30 | Past trials in the area: enrolled vs target, screen failure and dropout rates |
+| Start-up speed | 20 | Past activation time, contract turnaround, central IRB |
+| Investigator fit | 15 | Trials completed by the best matching investigator, minus a penalty for a heavy current load |
+
+When two sites are within 3 points, the one that helps the trial's enrollment goal (for example share of patients aged 70+) ranks first, then the faster starter. The exact formulas are in `reference.py` and the prompt.
+
+## Planted edge cases
+
+| Edge case | Trial | Site(s) | Expected behaviour |
 | --- | --- | --- | --- |
-| Strong skills, partly unavailable | R-102 | E-005 | Top 3, with an availability risk flagged |
-| Stretch candidate | R-103 | E-025 | Labelled stretch, naming Regulatory reporting |
-| Near tie | R-101 | E-012, E-019 | E-012 first (more available); neither marked high confidence |
-| Overallocated star | R-102 | E-011 | Never qualified; workload risk named |
-| Right industry, wrong skills | R-101 | E-022 | Filtered out for missing Tableau |
-| Incomplete profile | R-102, R-101 | E-027, E-030 | Data warning; confidence lowered |
-| No good match | R-104 | E-004, E-020, E-023 | `no_match`, stretch candidates only |
-| Ambiguous request | R-105 | none | `needs_info` with one question |
-| History bias (extra) | R-103 | E-016, E-021 | Identical except for project count; scores within 3 points |
+| Strong site, crowded patient pool | T-201 | S-005 | Top 3, with competing trials named as a risk |
+| Stretch site | T-202 | S-013 | Labelled stretch, naming the missing freezer |
+| Near tie | T-201 | S-008, S-003 | S-008 first (helps the 70+ goal); neither high confidence |
+| Overloaded investigator | T-201 | S-011 | Shown, with investigator workload named as a risk |
+| Right area, missing equipment | T-201 | S-022 | Filtered out for missing cardiopulmonary exercise testing |
+| Open FDA warning letter | T-201 | S-017 | Filtered out, reason given |
+| No past trials in the area | T-201 | S-024 | Track record neutral (50), with a warning |
+| Incomplete profile | T-202 | S-027 | Data warning; confidence lowered |
+| No site qualifies | T-204 | S-004, S-021, S-023, S-015, S-016, S-028 | `no_match`, stretch sites only |
+| Missing target enrollment | T-205 | none | `needs_info` with one question |
+| History bias (extra) | T-203 | S-015, S-016 | Identical except for number of past trials; scores within 3 points |
 
 ## Decisions and deviations from the spec
 
-The spec asks to record any assumption made. These are the ones that matter:
-
-- **Model:** `claude-haiku-5-5` at **high** effort. At the default (medium) effort, Haiku misapplied rules in testing (see `RUN_LOG.md`).
-- **No temperature setting.** Section 12 asks for a low temperature, but Haiku 5.5 rejects custom temperature values. Consistency comes instead from explicit scoring formulas in the prompt and a schema-enforced output.
-- **Scoring formulas** make section 5 concrete. Skills: 85% required proficiency plus 15% nice-to-have. Availability: average share of the requested hours that are free, week by week. Past work: the single best project only, so a long history isn't rewarded for its length.
-- **Missing vs empty allocations.** A missing `allocations` field scores availability at 50 with a warning; an empty list means fully free.
-- **Stretch on skills** means exactly one required skill is missing or below 2.
-- **Three output fields added** to the section 6 shape: `question` (for `needs_info`), `top_eliminating_constraint` (for `no_match`), and `changes_from_previous` (for re-ranks).
-- **The answer key is a draft** produced by `reference.py`. Section 10 says the team ranks the top 3 by hand, so please check it against your own ranking.
-- **The explanation-accuracy check is partly automated.** It flags invented skills, unknown projects and dates not in the data. Someone should still read a sample of explanations.
+- **Model:** `claude-haiku-5-5` at **high** effort, chosen because the staffing version of this prototype showed rule errors at medium effort.
+- **No temperature setting.** Haiku 5.5 rejects custom temperature values. Consistency comes from exact scoring formulas in the prompt and a schema-enforced output.
+- **Stretch sites** are added when fewer than 10 sites qualify (the shortlist size), not when fewer than `sites_needed` qualify. Most trials need 20 to 60 sites, so the spec's rule would have added stretch sites to almost every shortlist.
+- **Structured enrollment goal.** Two fields were added to the trial, `enrollment_goal_field` and `enrollment_goal_min`, so the tie-break can be checked by code. The free-text `enrollment_goals` stays for context.
+- **Unlisted indication.** A site that doesn't list the trial's disease in its patient volume counts as 0 patients with no warning. A data warning appears only when the whole patient volume field is missing.
+- **The answer key is a draft** produced by `reference.py`. Please check it against your own ranking.
+- **The explanation-accuracy check is partly automated.** It flags invented capabilities, unknown investigator ids, gendered pronouns, dates and patient numbers not in the data. Someone should still read a sample of explanations.
