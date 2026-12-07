@@ -4,3 +4,4 @@ logs/
 results/
 outputs/
 .claude/
+.DS_Store
