@@ -52,7 +52,7 @@ python3 app.py --mock
 A demo walk-through:
 
 1. **Trial request.** Pick `T-201` (heart failure, Phase III) from the dropdown, or fill in a new trial, then click **Review requirements**. The page shows back exactly what the agent will match on, including the per-site target (target enrollment ÷ sites needed) and the minimum patient volume (5 times that). Edit anything, then click **Run match**. A live match takes about 30 to 90 seconds.
-2. **Shortlist.** One card per site: rank, match score, the four factor scores (patient access, track record, start-up speed, investigator fit), the explanation, risks, a confidence badge, and the evidence behind each claim. Sites that miss exactly one requirement have a red **Stretch** label. "How to read a card" explains the numbers.
+2. **Shortlist.** Sites you select collect in the collapsible **Selected sites** section at the top. One card per site: rank, match score, the four factor scores (patient access, track record, start-up speed, investigator fit), the explanation, risks, a confidence badge, and the evidence behind each claim. Sites that miss exactly one requirement have a red **Stretch** label. "How to read a card" explains the numbers.
 3. **Card actions.** **Select for feasibility** only marks your choice; it contacts nobody. **Reject** asks for a reason, then the agent re-ranks without that site and lists what changed. **Ask for more info** either saves a question for the site or sends what you know to the agent as a correction.
 4. **Weights.** The sliders re-rank instantly from the agent's factor scores, with no new model call. **Ask the agent to re-rank with these weights** sends them to the model instead.
 5. **Filtered out.** Every site that failed a hard requirement, with the reason.
@@ -153,6 +153,8 @@ Qualified sites are scored 0 to 100 on four factors, combined with default weigh
 | Start-up speed | 20 | Past activation time, contract turnaround, central IRB |
 | Investigator fit | 15 | Trials completed by the best matching investigator, minus a penalty for a heavy current load |
 
+At least one qualified emerging site (no past trials in the trial's therapeutic area) is always kept on the shortlist, labelled "Emerging site: limited trial history, potential match", so capable newer sites are not shut out by well-known ones.
+
 When two sites are within 3 points, the one that helps the trial's enrollment goal (for example share of patients aged 70+) ranks first, then the faster starter. The exact formulas are in `reference.py` and the prompt.
 
 ## Planted edge cases
@@ -166,6 +168,7 @@ When two sites are within 3 points, the one that helps the trial's enrollment go
 | Right area, missing equipment | T-201 | S-022 | Filtered out for missing cardiopulmonary exercise testing |
 | Open FDA warning letter | T-201 | S-017 | Filtered out, reason given |
 | No past trials in the area | T-201 | S-024 | Track record neutral (50), with a warning |
+| Emerging-site guardrail | T-201 | S-024 | Ranks 11th on score but is kept at rank 10 as an emerging site (no past trials in the area), with a disclaimer |
 | Incomplete profile | T-202 | S-027 | Data warning; confidence lowered |
 | No site qualifies | T-204 | S-004, S-021, S-023, S-015, S-016, S-028 | `no_match`, stretch sites only |
 | Missing target enrollment | T-205 | none | `needs_info` with one question |

@@ -122,7 +122,7 @@ def evaluate(t, s):
             "factors": {"patient_access": access, "track_record": track, "startup_speed": speed,
                         "investigator_fit": inv_score},
             "annual": annual, "competing": competing, "best_inv": best_inv, "relevant_past": rel,
-            "goal": (meets_goal, goal_val or 0)}
+            "goal": (meets_goal, goal_val or 0), "emerging": not rel, "guaranteed": False}
 
 
 def is_stretch(ev):
@@ -179,6 +179,10 @@ def _card(ev, rank, label, w, ordered, t):
     gaps = list(ev["risks"])
     if label == "stretch":
         gaps.insert(0, "Stretch: " + ev["fails"][0]["reason"])
+    if ev["emerging"] and label == "qualified":
+        gaps.append(f"Emerging site: no past trials in {t['therapeutic_area']}"
+                    + ("; included as a potential match in place of a higher-scoring site" if ev["guaranteed"] else "")
+                    + ". Confirm enrollment capacity during feasibility.")
     if close:
         gaps.append("Score is within 3 points of a neighbouring site")
     expl = (f"{s['site_name']} sees {ev['annual']} {t['indication']} patients a year against a per-site target of "
@@ -187,7 +191,8 @@ def _card(ev, rank, label, w, ordered, t):
             + (" Close to a neighbouring score, so the order used the tie-break rules." if close else ""))
     return {"rank": rank, "site_id": ev["site_id"], "match_score": round(total),
             "factor_scores": {k: round(f[k]) for k in FACTORS}, "label": label, "explanation": expl,
-            "evidence": evidence, "gaps_or_risks": gaps, "confidence": conf}
+            "evidence": evidence, "gaps_or_risks": gaps, "confidence": conf,
+            "emerging_site": ev["emerging"]}
 
 
 def rank(t, sites, corrections=None, _diff=True):
@@ -201,7 +206,14 @@ def rank(t, sites, corrections=None, _diff=True):
     original = sites
     sites, w, rejected = _apply_corrections(sites, corrections)
     evs = [evaluate(t, s) for s in sites if s["site_id"] not in rejected]
-    qualified = _order([e for e in evs if not e["fails"]], w)[:MAX_SHORTLIST]
+    all_qualified = _order([e for e in evs if not e["fails"]], w)
+    qualified = all_qualified[:MAX_SHORTLIST]
+    # Emerging-site guardrail: keep at least one qualified site with no past trials in the area on the list
+    if qualified and not any(e["emerging"] for e in qualified):
+        extra = next((e for e in all_qualified[MAX_SHORTLIST:] if e["emerging"]), None)
+        if extra:
+            extra["guaranteed"] = True
+            qualified[-1] = extra
     shown = [(e, "qualified") for e in qualified]
     room = min(MAX_STRETCH, MAX_SHORTLIST - len(qualified))
     if room > 0:

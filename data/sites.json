@@ -1275,7 +1275,7 @@
     "patient_volume": [
       {
         "indication": "Heart failure with preserved ejection fraction",
-        "annual_patients": 240
+        "annual_patients": 120
       }
     ],
     "population": {

@@ -124,9 +124,9 @@
           "rank": 10,
           "site_id": "S-024",
           "label": "qualified",
-          "match_score": 59,
+          "match_score": 45,
           "factor_scores": {
-            "patient_access": 80,
+            "patient_access": 40,
             "track_record": 50,
             "startup_speed": 65,
             "investigator_fit": 20
@@ -485,6 +485,15 @@
       "expected": "Shown with a track record score of about 50 (not 0) and a data warning."
     },
     {
+      "case": "Emerging-site guardrail",
+      "trial_id": "T-201",
+      "check": "emerging",
+      "site_ids": [
+        "S-024"
+      ],
+      "expected": "Shown at rank 10 as an emerging site (no past trials in Cardiology), in place of the higher-scoring S-025."
+    },
+    {
       "case": "Incomplete profile",
       "trial_id": "T-202",
       "check": "data_warning",
@@ -549,8 +558,8 @@
     "S-021": "T-203: qualifies, strong. T-204: stretch-eligible.",
     "S-022": "T-201 RIGHT AREA, MISSING CAPABILITIES: strong cardiology history, no CPET or -80°C freezer; filtered.",
     "S-023": "T-203: qualifies, mid-table. T-204: stretch-eligible.",
-    "S-024": "T-201 NEW SITE: good patient access, no past trials; neutral track record, not penalized.",
-    "S-025": "T-201: qualifies, low score.",
+    "S-024": "T-201 NEW SITE: no past trials; neutral track record, not penalized. Scores 11th, so the emerging-site guardrail puts it at rank 10 in place of S-025.",
+    "S-025": "T-201: qualifies, low score; displaced from rank 10 by the emerging-site guardrail.",
     "S-026": "T-202: missing the -80°C freezer (stretch-eligible). T-201: missing CPET and freezer; filtered.",
     "S-027": "T-202 INCOMPLETE PROFILE: startup field missing; data warning, lower confidence.",
     "S-028": "T-203: qualifies, meets the underrepresented-groups goal.",

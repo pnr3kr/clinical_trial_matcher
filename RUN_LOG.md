@@ -38,3 +38,17 @@ Harness fix: when `--trials` leaves out T-201, the repair test is now reported a
 - Repair: after S-001 was rejected, the rest moved up one rank in order, S-025 joined at rank 10, and every change was stated.
 - Cost: about 18,100 input and 18,100 output tokens per run, 64 seconds and $0.011 per run, $0.28 for the whole test.
 - Scale estimate: about $0.25 per run if all 1,000 sites of a large sponsor's database were sent, about $0.012 with the code pre-filter sending 50.
+
+## 2026-12-07: emerging-site guardrail
+
+New rule (pitch consequence scanning, bias toward large, well-known sites): an emerging site is a site with no past trials in the trial's therapeutic area. When any qualified emerging site exists, at least one must be on the shortlist; if none makes the top 10 on score, the best one takes the 10th qualified slot. Cards carry a new `emerging_site` field, and the interface shows an "Emerging site" badge with the disclaimer "limited trial history, potential match".
+
+- Data: S-024 (no Cardiology history) now sees 120 instead of 240 heart failure patients a year, so it scores 45 and ranks 11th in T-201 on score alone. The guardrail puts it at rank 10 in place of S-025 (52).
+- Checks added: an edge case (S-024 shown at rank 10 as an emerging site in T-201), a compliance check (no `ok` shortlist may omit every qualified emerging site), and validation that `emerging_site` matches the data.
+- Mock harness: every measure passes, with and without `--prefilter`.
+
+### Full live test, 5 runs per trial plus the repair test (26 calls)
+
+All 7 measures passed, and the new edge case passed in all 5 T-201 runs: S-024 at rank 10 with the emerging-site note. Repair: after S-001 was rejected, ten qualified sites remained, so S-025 returned at rank 9 and S-024 stayed at rank 10 on score, as the rule expects.
+
+Cost: about 18,600 input and 17,700 output tokens, 64 seconds and $0.0107 per run; $0.28 for the whole test. About $0.25 per run at 1,000 sites, $0.0115 pre-filtered to 50.

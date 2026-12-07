@@ -107,12 +107,12 @@ S = [
  ("S-023", "Lindenhof Klinik", EU, AMC, [PET, MRI, INF, FRZ], {AD: 200, HD: 30}, (0.45, 0.12),
   [inv("I-023", NEURO, 6, 2)], [past(NEURO, "II", 10, 9, 0.38, 0.12, 25)], [], (14, False), False,
   "T-203: qualifies, mid-table. T-204: stretch-eligible."),
- ("S-024", "Willow Creek Community Hospital", US, COM, [ECHO, CPET, FRZ], {HF: 240}, (0.49, 0.26),
+ ("S-024", "Willow Creek Community Hospital", US, COM, [ECHO, CPET, FRZ], {HF: 120}, (0.49, 0.26),
   [inv("I-024", CARD, 2, 0)], [], [], (6, False), False,
-  "T-201 NEW SITE: good patient access, no past trials; neutral track record, not penalized."),
+  "T-201 NEW SITE: no past trials; neutral track record, not penalized. Scores 11th, so the emerging-site guardrail puts it at rank 10 in place of S-025."),
  ("S-025", "Pinecrest Medical Center", US, COM, [ECHO, CPET, FRZ], {HF: 120}, (0.41, 0.09),
   [inv("I-025", CARD, 4, 2)], [past(CARD, "II", 8, 6, 0.40, 0.14, 24)], [], (13, False), False,
-  "T-201: qualifies, low score."),
+  "T-201: qualifies, low score; displaced from rank 10 by the emerging-site guardrail."),
  ("S-026", "Sunrise Clinical Research Network", US, NET, [ECHO, INF, CT], {NSCLC: 130, HF: 90}, (0.34, 0.38),
   [inv("I-026", ONC, 5, 2), inv("I-027", CARD, 4, 2)], [past(ONC, "II", 8, 8, 0.37, 0.11, 13)], [], (5, True), False,
   "T-202: missing the -80°C freezer (stretch-eligible). T-201: missing CPET and freezer; filtered."),
@@ -192,6 +192,8 @@ EDGE_CASES = [
   "term": "warning letter", "expected": "In filtered_out, naming the warning letter."},
  {"case": "New site, no track record", "trial_id": "T-201", "check": "neutral_track", "site_ids": ["S-024"],
   "expected": "Shown with a track record score of about 50 (not 0) and a data warning."},
+ {"case": "Emerging-site guardrail", "trial_id": "T-201", "check": "emerging", "site_ids": ["S-024"],
+  "expected": "Shown at rank 10 as an emerging site (no past trials in Cardiology), in place of the higher-scoring S-025."},
  {"case": "Incomplete profile", "trial_id": "T-202", "check": "data_warning", "site_ids": ["S-027"],
   "expected": "A data warning naming S-027; confidence not high."},
  {"case": "No good match", "trial_id": "T-204", "check": "no_match", "site_ids": ["S-004", "S-021", "S-023", "S-015", "S-016", "S-028"],
@@ -230,7 +232,7 @@ def main():
                                      "match_score": c["match_score"], "factor_scores": c["factor_scores"]}
                                     for c in ref["shortlist"]],
         }
-    key["T-204"]["stretch_pool"] = EDGE_CASES[8]["site_ids"]
+    key["T-204"]["stretch_pool"] = next(c for c in EDGE_CASES if c["check"] == "no_match")["site_ids"]
 
     (HERE / "sites.json").write_text(json.dumps(sites, indent=2, ensure_ascii=False) + "\n")
     (HERE / "trials.json").write_text(json.dumps(TRIALS, indent=2, ensure_ascii=False) + "\n")

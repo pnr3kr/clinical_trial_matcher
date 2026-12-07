@@ -91,7 +91,29 @@ button:disabled { opacity: .5; cursor: default; }
 .b-high { background: var(--good-bg); color: var(--good); border-color: var(--good-line); }
 .b-medium { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-line); }
 .b-low, .b-stretch { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-line); }
+.b-emerging { background: #f1edfb; color: #5b3fa0; border-color: #d6cbf0; }
+.emerging-note { margin: 10px 0 4px; padding: 8px 12px; border-radius: 4px; background: #f6f3fc; border: 1px solid #e2d9f5;
+  color: #47317f; font-size: 13px; }
+.card > div.emerging-note > b { text-transform: none; letter-spacing: 0; font-size: 13px; color: #3b2870; }
 .b-selected { background: var(--good); color: #fff; }
+.selected-box { padding: 0; margin-bottom: 18px; }
+.selected-box > summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 14px 20px;
+  font-size: 15px; font-weight: 600; color: var(--text); cursor: pointer; user-select: none; }
+.selected-box > summary::-webkit-details-marker { display: none; }
+.selected-box > summary:hover { background: var(--subtle); }
+.sel-caret { width: 0; height: 0; border-left: 6px solid var(--muted); border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+  transition: transform .15s; }
+.selected-box[open] .sel-caret { transform: rotate(90deg); }
+.sel-count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px;
+  background: var(--bar); color: var(--muted); font-size: 12px; }
+.sel-count.on { background: var(--good); color: #fff; }
+#selectedList { border-top: 1px solid var(--line); padding: 4px 20px 16px; }
+#selectedList table { margin-top: 8px; }
+#selectedList td { vertical-align: middle; }
+#selectedList .sel-name { font-weight: 600; }
+#selectedList button { padding: 4px 10px; font-size: 12.5px; white-space: nowrap; }
+#selectedList .empty { padding: 14px 0 4px; color: var(--muted); font-size: 13px; }
+#selectedList .note { margin: 12px 0 0; color: var(--muted); font-size: 12.5px; }
 .banner { border: 1px solid var(--info-line); border-left-width: 4px; border-radius: 4px; padding: 11px 16px; margin-bottom: 12px; background: var(--info-bg); }
 .banner ul { margin: 6px 0 0; padding-left: 20px; }
 .banner .row { margin-top: 10px; }
@@ -261,6 +283,10 @@ footer { max-width: 1240px; margin: 0 auto; padding: 0 24px 30px; color: var(--m
 
     <div class="results-layout">
       <div class="results-main">
+        <details class="panel selected-box" id="selectedBox">
+          <summary><span class="sel-caret" aria-hidden="true"></span>Selected sites <span class="sel-count" id="selectedCount">0</span></summary>
+          <div id="selectedList"></div>
+        </details>
         <div class="section-head"><h2 id="shortlistTitle">Shortlist</h2></div>
         <details class="panel guide" id="guide">
           <summary>How to read a site card</summary>
@@ -276,10 +302,10 @@ footer { max-width: 1240px; margin: 0 auto; padding: 0 24px 30px; color: var(--m
             <div><b>Match score</b> (the ring) combines the four using the weights (default 35 / 30 / 20 / 15).
               Sites within 3 points of each other are ordered by the enrollment goal, then start-up speed, so a slightly lower score can rank higher.
               <b>Confidence</b> drops when data is missing or a score is within 3 points of a neighbour's.
-              <b>Stretch</b> means the site misses exactly one hard requirement, named under Gaps or risks.</div>
+              <b>Stretch</b> means the site misses exactly one hard requirement, named under Gaps or risks.
+          <b>Emerging site</b> means no past trials in this therapeutic area; at least one qualified emerging site is always kept on the list.</div>
           </div>
         </details>
-        <div id="selectedBanner"></div>
         <div id="cards"></div>
       </div>
 
@@ -512,19 +538,49 @@ function renderCards() {
   const changed = !sameWeights(weights, CFG.default_weights) && cards.some((c, i) => c.site_id !== output.shortlist[i].site_id);
   $("shortlistTitle").textContent = changed ? "Shortlist (re-ordered by your weights)" : "Shortlist";
   $("cards").replaceChildren(...cards.map((c, i) => card(c, i + 1)));
-  $("selectedBanner").replaceChildren(selected.size ? h("div", {class: "banner good"},
-    `${selected.size} site${selected.size > 1 ? "s" : ""} selected for feasibility: ${[...selected].join(", ")}. Nobody has been contacted; sending questionnaires is up to you.`) : "");
+  renderSelected(cards);
+}
+
+function renderSelected(cards) {
+  const shown = new Set(cards.map(c => c.site_id));
+  for (const id of [...selected]) if (!shown.has(id)) selected.delete(id);  // a rejected site leaves the selection
+  const rows = cards.map((c, i) => [c, i + 1]).filter(([c]) => selected.has(c.site_id));
+  const count = $("selectedCount");
+  count.textContent = rows.length;
+  count.classList.toggle("on", rows.length > 0);
+  if (!rows.length) {
+    $("selectedList").replaceChildren(h("div", {class: "empty"}, "No sites selected yet. Click \u201cSelect for feasibility\u201d on a site card to add it here."));
+    return;
+  }
+  $("selectedList").replaceChildren(
+    h("table", {},
+      h("thead", {}, h("tr", {}, ["Rank", "Site", "Type · Region", "Match score", "Confidence", "", ""].map(t => h("th", {}, t)))),
+      h("tbody", {}, rows.map(([c, rank]) => {
+        const meta = CFG.sites[c.site_id] || {};
+        return h("tr", {},
+          h("td", {}, `${rank}`),
+          h("td", {}, h("span", {class: "sel-name"}, siteLabel(c.site_id)),
+            c.label === "stretch" ? h("span", {class: "badge b-stretch", style: "margin-left:8px"}, "Stretch") : null,
+            c.emerging_site ? h("span", {class: "badge b-emerging", style: "margin-left:8px"}, "Emerging site") : null),
+          h("td", {}, [meta.type, meta.region].filter(Boolean).join(" · ")),
+          h("td", {}, `${c.local_score}`),
+          h("td", {}, h("span", {class: `badge b-${c.confidence}`}, c.confidence)),
+          h("td", {}, h("button", {onclick: () => $("card-" + c.site_id).scrollIntoView({behavior: "smooth", block: "start"})}, "View card")),
+          h("td", {}, h("button", {class: "danger", onclick: () => toggleSelect(c)}, "Remove")));
+      }))),
+    h("p", {class: "note"}, "Nobody has been contacted. Sending feasibility questionnaires to these sites is up to you."));
 }
 
 function card(c, rank) {
   const isSel = selected.has(c.site_id);
   const meta = CFG.sites[c.site_id] || {};
   const extra = h("div", {class: "sub hidden"});
-  return h("article", {class: "card" + (isSel ? " selected" : "")},
+  return h("article", {class: "card" + (isSel ? " selected" : ""), id: "card-" + c.site_id},
     h("div", {class: "card-head"},
       h("span", {class: "rank"}, `${rank}`),
       h("div", {}, h("h3", {}, siteLabel(c.site_id)), h("div", {class: "muted"}, [meta.type, meta.region].filter(Boolean).join(" · "))),
       c.label === "stretch" ? h("span", {class: "badge b-stretch"}, "Stretch") : null,
+      c.emerging_site ? h("span", {class: "badge b-emerging"}, "Emerging site") : null,
       h("span", {class: `badge b-${c.confidence}`}, `${c.confidence} confidence`),
       isSel ? h("span", {class: "badge b-selected"}, "Selected for feasibility") : null,
       h("div", {class: "score"}, h("div", {class: "muted"}, "Match score", c.local_score !== c.match_score ? h("div", {}, `agent: ${c.match_score}`) : null), h("div", {class: "ring", style: `--v:${c.local_score}`}, h("b", {}, c.local_score)))),
@@ -532,6 +588,8 @@ function card(c, rank) {
       h("div", {class: "factor"}, h("div", {class: "muted"}, `${name}: ${c.factor_scores[k]}`),
         h("div", {class: "bar"}, h("span", {style: `width:${c.factor_scores[k]}%`}))))),
     h("p", {}, c.explanation),
+    c.emerging_site ? h("div", {class: "emerging-note"}, h("b", {}, "Emerging site: limited trial history, potential match. "),
+      `No prior ${trial ? trial.therapeutic_area : ""} trials on record. Included for its patient population, capabilities and investigators so newer sites are not overlooked; confirm enrollment capacity and start-up readiness during feasibility.`) : null,
     c.gaps_or_risks.length ? h("div", {}, h("b", {}, "Gaps or risks"), h("ul", {}, c.gaps_or_risks.map(g => h("li", {}, g)))) : null,
     h("details", {}, h("summary", {}, "Evidence from the data"), h("ul", {}, c.evidence.map(e => h("li", {}, e)))),
     h("div", {class: "row"},

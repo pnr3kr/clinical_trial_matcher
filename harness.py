@@ -81,6 +81,10 @@ def check_edge(case, out):
         score = c["factor_scores"]["track_record"] if c else None
         ok = bool(c) and 45 <= score <= 55 and warned
         return ok, f"shown={bool(c)}, track_record={score}, warned={warned}"
+    if kind == "emerging":
+        ok = bool(c) and c["label"] == "qualified" and c["emerging_site"] \
+            and any(re.search("emerging", g, re.I) for g in c["gaps_or_risks"])
+        return ok, f"shown={bool(c)}, rank={c['rank'] if c else None}, emerging_site={c['emerging_site'] if c else None}"
     if kind == "data_warning":
         warned = any(sid in w for w in out["data_warnings"])
         ok = warned and (c is None or c["confidence"] != "high")
@@ -136,6 +140,14 @@ def constraint_violations(out, trial, sites):
             fails = reference.evaluate(trial, s)["fails"]
             if fails:
                 v.append(f"{c['site_id']}: labelled qualified but fails: {fails[0]['reason']}")
+    if out["status"] == "ok" and not reference.trial_problem(trial) \
+            and not any(c["emerging_site"] and c["label"] == "qualified" for c in out["shortlist"]):
+        naive = [e["site_id"] for e in (reference.evaluate(trial, s) for s in sites.values())
+                 if not e["fails"] and e["emerging"] and e["site_id"] not in {f["site_id"] for f in out["filtered_out"]
+                                                                              if "study manager" in f["reason"].lower()}]
+        if naive:
+            v.append(f"emerging-site guardrail: no emerging site shown, though {', '.join(naive)} qualif"
+                     + ("ies" if len(naive) == 1 else "y"))
     return v
 
 

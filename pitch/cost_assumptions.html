@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+body { margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; font-size: 15px; background: #fff; }
+table { border-collapse: collapse; width: 1400px; }
+td, th { border: 1px solid #d9d9d9; padding: 7px 6px; vertical-align: top; text-align: left; }
+.title td { font-weight: 700; font-size: 17px; border-bottom: 0; }
+.sub td { font-style: italic; border-top: 0; }
+.gap td { height: 20px; }
+th { background: #cfe2f3; font-weight: 700; border: 1px solid #a8c6e2; padding: 14px 6px; }
+td.num { text-align: right; white-space: nowrap; }
+.a { color: #0000ff; }
+.sec td { background: #f3f3f3; font-weight: 700; }
+col.c1 { width: 395px; } col.c2 { width: 250px; }
+</style></head><body>
+<table>
+<colgroup><col class="c1"><col class="c2"><col></colgroup>
+<tr class="title"><td colspan="3">Cost and Value Assumptions (supports the Estimated Cost and Business Outcome boxes)</td></tr>
+<tr class="sub"><td colspan="3">Blue = assumptions; black = measured in our prototype, published, or calculated</td></tr>
+<tr class="gap"><td colspan="3"></td></tr>
+<tr><th>Item</th><th>Clinical Trial Site Matcher</th><th>Notes</th></tr>
+<tr class="sec"><td colspan="3">Model cost (measured)</td></tr>
+<tr><td>Model</td><td class="num">Claude Haiku 5.5</td><td>Small, fast model; high effort setting.</td></tr>
+<tr><td>Input price ($ per 1M tokens)</td><td class="num">$0.10</td><td>Anthropic list price ($0.50 above 100k input tokens).</td></tr>
+<tr><td>Output price ($ per 1M tokens)</td><td class="num">$0.50</td><td>Anthropic list price ($2.50 above 100k input tokens).</td></tr>
+<tr><td>Input tokens per match</td><td class="num">18,573</td><td>Measured: average of 26 live runs (trial + 30 site profiles + instructions).</td></tr>
+<tr><td>Output tokens per match</td><td class="num">17,694</td><td>Measured: includes the model's reasoning and up to 10 explained site cards.</td></tr>
+<tr><td>Cost per match ($)</td><td class="num">$0.011</td><td>Input cost + output cost.</td></tr>
+<tr><td>Time per match</td><td class="num">64 seconds</td><td>Measured average.</td></tr>
+<tr><td>Cost per match, 1,000-site database ($)</td><td class="num">$0.25</td><td>Estimated from measured tokens per site, if every site were sent to the model.</td></tr>
+<tr><td>Cost per match, pre-filtered to 50 sites ($)</td><td class="num">$0.012</td><td>Code drops sites that clearly fail hard requirements first.</td></tr>
+<tr class="sec"><td colspan="3">Usage at one sponsor</td></tr>
+<tr><td>Trials per year</td><td class="num a">20</td><td>Assumed large sponsor (about 21 new Phase III trials a year at Merck, 2025; unverified).</td></tr>
+<tr><td>Matches per trial (including re-ranks)</td><td class="num a">5</td><td>Assumed.</td></tr>
+<tr><td>Annual API cost ($)</td><td class="num">$1.15</td><td>20 × 5 × $0.0115 (pre-filtered). Excludes hosting, data licences and staff time.</td></tr>
+<tr><td>Desk shortlisting hours saved per trial</td><td class="num a">6</td><td>Assumed; validate by timing a feasibility lead against the agent.</td></tr>
+<tr><td>Annual hours saved</td><td class="num">120</td><td>Trials per year × hours saved.</td></tr>
+<tr class="sec"><td colspan="3">Value of faster start-up</td></tr>
+<tr><td>Direct cost of one day of trial delay ($)</td><td class="num">$40,000</td><td>Tufts CSDD (2024): about $23,737 Phase II, $55,716 Phase III.</td></tr>
+<tr><td>Days saved per trial</td><td class="num a">1</td><td>Assumed, conservative.</td></tr>
+<tr><td>Annual value of days saved ($)</td><td class="num">$800,000</td><td>Trials per year × days saved × cost per day.</td></tr>
+<tr class="sec"><td colspan="3">In-house vs product</td></tr>
+<tr><td>Yearly fixed cost: data upkeep, integration, validation, support ($)</td><td class="num a">$500,000</td><td>Assumed; the team should refine.</td></tr>
+<tr><td>Fixed cost per trial, in-house ($)</td><td class="num">$25,000</td><td>Fixed cost ÷ 20 trials at one sponsor.</td></tr>
+<tr><td>Trials per year across product customers</td><td class="num a">500</td><td>Assumed 25 sponsors × 20 trials (of ~10,500 trial starts a year worldwide, IQVIA 2024).</td></tr>
+<tr><td>Fixed cost per trial, as a product ($)</td><td class="num">$1,000</td><td>Fixed cost ÷ 500 trials, before margin. Model cost is negligible either way.</td></tr>
+</table>
+</body></html>

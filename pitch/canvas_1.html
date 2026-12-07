@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="canvas.css">
+<style>
+.top { display: grid; grid-template-columns: 350px 1fr 1fr; gap: 6px; }
+.concept { grid-row: span 2; background: #cfe2f3; display: grid; grid-template-rows: 112px 1fr; }
+.concept .label { padding: 18px 8px; font-size: 21px; font-weight: 700; display: flex; align-items: center; }
+.concept .name { background: #fff; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 21px; font-weight: 700; margin: 0 3px 3px; padding: 10px; }
+.problem { grid-column: span 2; }
+.top .head { min-height: 112px; }
+.problem .head { min-height: 86px; }
+.bottom { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 18px; }
+.bottom .head { min-height: 200px; }
+.bottom .body { min-height: 380px; }
+</style></head><body>
+<div class="top">
+  <div class="concept"><div class="label">Concept Name:</div><div class="name">Clinical Trial<br>Site Matcher</div></div>
+  <div class="box blue"><div class="head"><h3>Value Stream</h3><p>Which end-to-end business process does this concept support (e.g., customer onboarding, claims processing)?</p></div>
+    <div class="body">Clinical development / study start-up: from a final protocol, through site identification, feasibility and contracts, to activated sites enrolling their first patients.</div></div>
+  <div class="box blue"><div class="head"><h3>Selected Workflow</h3><p>Which specific workflow within that value stream will the AI change? Who does it today, how often, and at which step does it slow down, break, or depend on manual effort?</p></div>
+    <div class="body">Shortlisting hospital sites for a new trial. Today a sponsor's feasibility lead builds the list by hand from past sites, databases and KOL names, then emails questionnaires. Done for every new trial (median 64 sites per Phase III). It slows at "which sites can really enroll these patients, fast?"</div></div>
+  <div class="box blue problem"><div class="head"><h3>Problem Statement</h3><p>What is the pain point, and how big is it? Quantify it where you can (time lost, error rate, cost, backlog, wait time). What happens if nothing changes?</p></div>
+    <div class="body">Site identification to start-up takes 31.4 weeks on average (Tufts CSDD). 11% of activated sites enroll no patients and 37% under-enroll, and each day of delay costs about $40,000 in direct costs (Tufts CSDD, 2024). Sites overestimate their patients, questionnaire replies are slow (about 4 site hours each), and familiar sites get picked again while capable newer sites are overlooked. If nothing changes, trials keep adding sites and losing weeks to enrollment.</div></div>
+</div>
+<div class="bottom">
+  <div class="box"><div class="head"><h3>Data</h3><p>What data the AI needs, where it lives today, in what volume and format (documents, databases, live feeds, natural language), how accessible it is, whether it can be used as-is, and whether it is sensitive (personal, confidential, or regulated).</p></div>
+    <div class="body"><ul><li>Trial requirements from the protocol (indication, targets, capabilities, regions)</li><li>Site profiles: capabilities, region, site type</li><li>Patients a year by indication</li><li>Past trial performance: enrolled vs target, screen failure, dropout, weeks to activation</li><li>Investigators: specialty, experience, active load</li><li>Competing trials, contract times, IRB, FDA status</li></ul>Mostly structured, spread across CTMS, internal databases and public sources. Site-level only: no patient-level data. Contract data is confidential.</div></div>
+  <div class="box"><div class="head"><h3>Capabilities</h3><p>The AI, analytics, automation, or reasoning capabilities required to solve the problem.</p></div>
+    <div class="body"><ul><li>Screening on 5 hard requirements (capabilities, region, specialty, patient volume of at least 5× the per-site target, no FDA warning letter)</li><li>Scoring on 4 weighted factors: patient access 35, track record 30, start-up speed 20, investigator fit 15</li><li>Ranking with a plain-language explanation and cited evidence</li><li>Re-ranking from study manager corrections</li><li>Emerging-site guardrail</li></ul>A small, fast model is enough (Claude Haiku 5.5).</div></div>
+  <div class="box"><div class="head"><h3>Value Proposition</h3><p>The core improvement the AI solution delivers — why it matters and how it changes outcomes. State it as a testable hypothesis: "As a ___, I want ___, so that ___."</p></div>
+    <div class="body"><p>As a study manager, I want a ranked shortlist of sites likely to enroll quickly, with the evidence for each, so that I send questionnaires to the right sites first and still make the final call myself.</p><p>Testable hypothesis: cuts shortlisting time by at least 50%, and the sites the lead would choose appear in the top 10 at least 80% of the time.</p><p>Prototype: matched the reviewed answer key in 25 of 25 live runs.</p></div></div>
+  <div class="box"><div class="head"><h3>Systems &amp; Platforms</h3><p>The systems, tools, and data sources the AI must connect to or depend on.</p></div>
+    <div class="body"><ul><li>Clinical trial management system (CTMS)</li><li>Internal site performance and feasibility database</li><li>ClinicalTrials.gov (competing trials)</li><li>FDA warning letter and inspection data</li><li>Email or Teams to share the shortlist</li><li>Commercial LLM API (Claude Haiku 5.5)</li></ul>(System names are examples; depends on the sponsor.)</div></div>
+  <div class="box"><div class="head"><h3>End Users / Customers</h3><p>Who will use or benefit from the AI solution, and how their day-to-day experience changes.</p></div>
+    <div class="body"><p>Primary: sponsor and CRO study managers and feasibility leads. Their day shifts from building lists and chasing questionnaires to checking a ranked, evidenced shortlist.</p><p>Secondary: hospital sites (fewer irrelevant questionnaires; newer sites get seen) and patients (faster access to trials).</p></div></div>
+</div>
+</body></html>

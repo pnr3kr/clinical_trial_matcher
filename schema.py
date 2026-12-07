@@ -23,6 +23,7 @@ CARD = {
         "evidence": _STR_LIST,
         "gaps_or_risks": _STR_LIST,
         "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+        "emerging_site": {"type": "boolean"},
     },
     "additionalProperties": False,
 }
@@ -79,6 +80,11 @@ def validate(out, trial, sites):
             errs.append(f"{sid}: score outside 0-100")
         if not c["evidence"]:
             errs.append(f"{sid}: no evidence entries")
+        if sid in ids:
+            s = next(x for x in sites if x["site_id"] == sid)
+            naive = not any(p["therapeutic_area"] == trial.get("therapeutic_area") for p in s.get("past_trials") or [])
+            if c["emerging_site"] != naive:
+                errs.append(f"{sid}: emerging_site should be {str(naive).lower()}")
         if c["label"] == "qualified" and sid in filtered:
             errs.append(f"{sid}: listed as qualified and in filtered_out")
     for sid in filtered - ids:

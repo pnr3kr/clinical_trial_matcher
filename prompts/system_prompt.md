@@ -46,12 +46,14 @@ Work out each number step by step from the data before you write anything; never
 - If fewer than 10 sites qualify, add stretch sites after them, up to 3, and never more than 10 entries in total, each with `label: "stretch"`. A stretch site fails exactly one hard constraint; for capabilities that means exactly one capability is missing. Rank stretch sites by the same scoring, and state the constraint they miss as the first entry in `gaps_or_risks`. Do not also list a stretch site in `filtered_out`.
 - If no site qualifies, return `status: "no_match"`, the closest stretch sites (up to 3) in `shortlist` if there are any, and in `top_eliminating_constraint` the hard constraint that eliminated the most sites.
 - A site listed in `filtered_out` must never appear in `shortlist` as qualified.
+- **Emerging-site guardrail.** An emerging site is a site with no `past_trials` in the trial's therapeutic area. When `status` is `ok`, at least one qualified emerging site must be on the shortlist if any qualified emerging site exists. If the top 10 qualified sites by score include none, the highest-scoring qualified emerging site takes the place of the 10th qualified site (the last qualified entry), and that 10th site goes to neither list. Keep the emerging site at that position even though its score is lower than sites above it. This keeps strong sites without a trial history from being shut out by sites that are already well known.
 
 # Step 5: Write each entry
 
 - `explanation`: 2 to 3 plain sentences for a busy study manager. Lead with what matters most for this trial: usually how many patients the site sees against the per-site target, its past enrollment, and how fast it starts up. Refer to the site by its `site_name`.
 - `evidence`: every claim in the explanation must be backed by an entry here that names the input field it came from, for example `"patient_volume: Heart failure with preserved ejection fraction 420 per year"`, `"past_trials: Cardiology Phase III, 24 enrolled of 20"`, `"startup: median_contract_weeks 10"`, `"investigators: I-001 9 trials completed, 2 active"`. Copy names, numbers and dates exactly as they appear in the data.
 - `gaps_or_risks`: anything the study manager should weigh, such as competing trials, a heavy investigator load, no track record, or a missing field. Use an empty list if there are none.
+- `emerging_site`: `true` for every shortlisted site with no `past_trials` in the trial's therapeutic area, otherwise `false`. For each qualified emerging site, add to `gaps_or_risks`: `"Emerging site: no past trials in <therapeutic area>. Confirm enrollment capacity during feasibility."`, and if the guardrail placed it, write `"Emerging site: no past trials in <therapeutic area>; included as a potential match in place of a higher-scoring site. Confirm enrollment capacity during feasibility."` instead.
 - `confidence`: `high`, `medium`, or `low`. Use `low` when data for that site is missing or contradictory (including no track record), and `medium` at most when the score is within 3 points of a neighbour's or the site is a stretch.
 - Never state a capability, number, trial or date that is not in the input data. Only write a date that appears in the data, copied exactly. If you cannot back a sentence with a field, leave the sentence out.
 - Never use he, she, him, her, his or hers for an investigator: refer to them by `investigator_id`.
@@ -101,7 +103,8 @@ Return one JSON object and nothing else: no preamble, no markdown fences. Use ex
       "explanation": "Lakeshore Heart Institute sees 420 HFpEF patients a year, well above the 75 needed for a per-site target of 15. It enrolled 24 against a target of 20 in a past Phase III cardiology trial and activated in 18 weeks. One competing HFpEF trial is enrolling there.",
       "evidence": ["patient_volume: Heart failure with preserved ejection fraction 420 per year", "past_trials: Cardiology Phase III, 24 enrolled of 20", "past_trials: 18 weeks to activation", "competing_trials: Heart failure with preserved ejection fraction, Phase II, Enrolling"],
       "gaps_or_risks": ["1 competing trial in Heart failure with preserved ejection fraction"],
-      "confidence": "high"
+      "confidence": "high",
+      "emerging_site": false
     }
   ],
   "filtered_out": [

@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="canvas.css">
+<style>
+.row1 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.row1 .head { min-height: 175px; }
+.row1 .body { min-height: 400px; }
+.empty { border: 3px solid #e6e6e6; border-top: 0; background: #fff; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 22px; }
+.row2 .head { min-height: 112px; }
+.row2 .body { min-height: 210px; }
+</style></head><body>
+<div class="row1">
+  <div class="box"><div class="head"><h3>Outputs</h3><p>What the AI produces (prediction, draft, flag, recommendation), what action or decision it drives, and who reviews, overrides, or acts on it.</p></div>
+    <div class="body"><ul><li>Ranked shortlist of up to 10 sites per trial: match score, 4 factor scores, 2-3 sentence reason, cited evidence, risks, confidence</li><li>Flags: stretch sites, emerging sites, data warnings</li><li>Every excluded site, with the reason</li></ul>Drives which sites get a feasibility questionnaire. The study manager selects, rejects (the agent re-ranks and states what changed) or asks for more info. The agent never contacts a site.</div></div>
+  <div class="box"><div class="head"><h3>Key Metrics</h3><p>How success will be measured — speed gains, accuracy, error reduction, cost impact, or usage metrics.</p></div>
+    <div class="body"><ul><li>Time from final protocol to shortlist</li><li>Study manager hours per trial</li><li>Top-10 hit rate: chosen sites were on the list</li><li>Share of activated sites enrolling zero or under target</li><li>Weeks to site activation</li><li>Override rate and reasons</li><li>Emerging sites shortlisted and activated</li><li>Prototype: 25/25 runs matched; 0 invented facts flagged</li></ul></div></div>
+  <div class="empty"></div>
+  <div class="box"><div class="head"><h3>Risks &amp; Change Impact</h3><p>What could go wrong (errors, bias, privacy or compliance issues) and what happens when the AI is wrong; whose roles change, what retraining is needed, and what adoption will take.</p></div>
+    <div class="body">Risks: stale or overstated site data; bias toward large, well-known sites; over-trust in the ranking; invented facts.<br>Guardrails: data warnings lower confidence; scores use rates, not counts; no history scores neutral; at least one emerging site is kept; every claim cites its source; automated fact checks.<br>When wrong: the lead sees the evidence, rejects or corrects, and the agent re-ranks.<br>Change impact: leads shift from searching to verifying; short training; pilot alongside the current process.</div></div>
+  <div class="box"><div class="head"><h3>Stakeholders / Depts</h3><p>The departments or decision-makers who influence, benefit from, or must support the AI solution.</p></div>
+    <div class="body"><ul><li>Clinical operations / study start-up</li><li>Feasibility and site intelligence</li><li>CRO partners</li><li>Medical affairs (investigator relations)</li><li>Data and IT (CTMS integration)</li><li>Quality and regulatory</li><li>Legal / compliance</li><li>Hospital sites and investigators</li></ul>Greenlight: VP of Clinical Operations.</div></div>
+</div>
+<div class="row2">
+  <div class="box"><div class="head"><h3>Estimated Cost</h3><p>What will it take to build and run this? Separate one-time from ongoing costs: software licenses or API usage fees, infrastructure or new hardware, key hires or skills, and staff training and model upkeep over time.</p></div>
+    <div class="body">One-time: connect to CTMS and site performance data; clean site data; tune the prompt and scoring; validation testing; quality and compliance review (assumed ~2-3 engineers for ~3 months).<br>Ongoing: LLM API, measured in our prototype at ~18,000 input + ~18,000 output tokens per match on Claude Haiku 5.5 ($0.10 / $0.50 per 1M tokens) = about $0.011 per match. With a 1,000-site database: ~$0.25 per match, or ~$0.012 if code pre-filters to 50 sites. 20 trials × 5 matches a year ≈ $1. Plus hosting, site data licences and upkeep. See Cost Assumptions tab.</div></div>
+  <div class="box"><div class="head"><h3>Business Outcome</h3><p>What value will this create for the organization? Consider cost avoidance or reduction, time or efficiency gains, risk reduction, or new revenue (usage-based, subscription, or licensing fees; data-led services or advice).</p></div>
+    <div class="body">Time: a match takes about 1 minute instead of hours of desk research per trial.<br>Delay avoided: each day saved is worth ~$40,000 in direct costs (Tufts CSDD, 2024); one day saved on each of 20 trials ≈ $800,000 a year.<br>Fewer non-enrolling sites (11% today) and fewer wasted questionnaires.<br>In-house vs product: model cost is negligible; fixed costs (data, integration, validation) decide. Sold to many sponsors, they are spread across ~10,500 trial starts a year (IQVIA, 2024). Figures are illustrative; validate in a pilot.</div></div>
+</div>
+</body></html>
