@@ -8,7 +8,7 @@ All site names, investigators and numbers are invented. There is no patient-leve
 
 ## Setup (about 5 minutes)
 
-You need Python 3.10 or newer and the API key, which Tristen sends you privately.
+You need Python 3.10 or newer and the API key.
 
 1. Get the code:
 
